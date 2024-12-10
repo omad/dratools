@@ -4,6 +4,7 @@
 #     "skyfield",
 #     "requests",
 #     "geopy",
+#     "ipython",
 # ]
 # ///
 import os.path
@@ -46,7 +47,7 @@ def next_pass(latitude, longitude):
     # Create Time object
     ts = load.timescale()
 
-    t0 = ts.now()
+    t0 = ts.now() - timedelta(days=7)
     t1 = t0 + timedelta(days=14)
 
     tz = ZoneInfo("Australia/Sydney")
@@ -62,7 +63,9 @@ def next_pass(latitude, longitude):
             diff = satellite - alt_loc
             topocentric = diff.at(ti)
             alt, az, dist = topocentric.altaz()
-            print(ti.astimezone(tz), f"Distance: {ground_distance.km}  Altitude: {alt} Azimuth: {az}")
+            print(ti.astimezone(tz), f"UTC: {ti}, Distance: {ground_distance.km}  Altitude: {alt} Azimuth: {az}")
+            # import IPython
+            # IPython.embed()
 
     if len(events) > 0:
         return t[0].utc_iso()

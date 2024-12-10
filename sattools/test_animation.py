@@ -1,3 +1,9 @@
+# /// script
+# requires-python = ">=3.13"
+# dependencies = [
+#     "cartopy",
+# ]
+# ///
 import numpy as np
 import cartopy.crs as ccrs
 import matplotlib.pyplot as plt
@@ -24,7 +30,7 @@ def update(frame):
     # Generate a simple path: move across longitude while keeping latitude fixed
     lon = -180 + (frame * (360 / 100))  # Change the denominator for faster/slower motion
     lat = 0  # Latitude can be fixed or varied as desired
-    dot.set_data(lon, lat)
+    dot.set_data([lon], [lat])  # Wrap in lists
     return dot,
 
 # Create the animation

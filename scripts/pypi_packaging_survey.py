@@ -58,7 +58,7 @@ def clone_repository(repo_url, package_name):
         return repo_path
 
     try:
-        subprocess.run(["git", "clone", repo_url, str(repo_path)], check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        subprocess.run(["git", "clone", repo_url, str(repo_path)], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
     except subprocess.CalledProcessError as e:
         return str(e)
     return repo_path
@@ -100,7 +100,7 @@ def analyze_repository(repo_path):
             with open(pyproject_path) as f:
                 for line in f:
                     if "build-backend" in line:
-                        build_info["build_backend"] = line.split("=")[1].strip().strip('"')
+                        build_info["build_backend"] = line.split("=")[1].strip().strip('"').strip("'")
                     if "hatch-vcs" in line:
                         build_info["hatch_vcs"] = True
                     if "setuptools_scm" in line:
@@ -182,7 +182,7 @@ def main():
 
     for package, info in results.items():
         table.add_row(
-            package,
+            f"[link=https://pypi.org/project/{package}/]{package}[/link]",
             info.get("build_backend", "N/A"),
             "Yes" if info.get("setuptools_scm") else "No",
             "Yes" if info.get("hatch_vcs") else "No",
@@ -197,24 +197,37 @@ def main():
         failure_table.add_column("Reason", style="yellow")
 
         for package, reason in failures.items():
-            failure_table.add_row(package, reason)
+            failure_table.add_row(f"[link=https://pypi.org/project/{package}/]{package}[/link]", reason)
 
         console.print(failure_table)
 
     # Display summary statistics
     summary_table = Table(title="Summary Statistics")
-    summary_table.add_column("Metric", style="green")
+    summary_table.add_column("Build Backend", style="green")
     summary_table.add_column("Count", justify="right")
 
-    build_backends = len(set(info["build_backend"] for info in results.values() if info.get("build_backend")))
-    setuptools_scm_count = sum(1 for info in results.values() if info.get("setuptools_scm"))
-    hatch_vcs_count = sum(1 for info in results.values() if info.get("hatch_vcs"))
+    build_backend_counts = {}
+    setuptools_scm_count = 0
+    hatch_vcs_count = 0
 
-    summary_table.add_row("Unique Build Backends", str(build_backends))
-    summary_table.add_row("Uses Setuptools SCM", str(setuptools_scm_count))
-    summary_table.add_row("Uses Hatch VCS", str(hatch_vcs_count))
+    for info in results.values():
+        backend = info.get("build_backend", "N/A")
+        build_backend_counts[backend] = build_backend_counts.get(backend, 0) + 1
+        if info.get("setuptools_scm"):
+            setuptools_scm_count += 1
+        if info.get("hatch_vcs"):
+            hatch_vcs_count += 1
+
+    for backend, count in sorted(build_backend_counts.items(), key=lambda x: x[1], reverse=True):
+        summary_table.add_row(backend, str(count))
 
     console.print(summary_table)
+
+    console.print("\n[bold green]Additional Statistics:[/bold green]")
+    console.print(f"[green]Pure Python Packages Analyzed:[/green] {len(results)}")
+    console.print(f"[green]Percentage of Pure Python Packages:[/green] {len(results) / len(pure_python_packages) * 100:.2f}%")
+    console.print(f"[green]Setuptools SCM Usage:[/green] {setuptools_scm_count}")
+    console.print(f"[green]Hatch VCS Usage:[/green] {hatch_vcs_count}")
 
 if __name__ == "__main__":
     main()

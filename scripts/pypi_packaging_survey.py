@@ -1,20 +1,32 @@
+# /// script
+# requires-python = ">=3.12"
+# dependencies = [
+#     "tqdm",
+#     "requests",
+# ]
+# ///
 import os
 import json
 import requests
 import subprocess
 from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from tqdm import tqdm
 
 # Create survey directory
 SURVEY_DIR = Path.home() / "pypisurvey"
 SURVEY_DIR.mkdir(exist_ok=True)
 
+# Configurable number of packages to consider
+DEFAULT_PACKAGE_COUNT = 100
+
 # 1. Get the most popular Python packages from PyPI
-def get_popular_packages():
+def get_popular_packages(limit=DEFAULT_PACKAGE_COUNT):
     url = "https://hugovk.github.io/top-pypi-packages/top-pypi-packages-30-days.json"
     response = requests.get(url)
     response.raise_for_status()
     data = response.json()
-    return [pkg["project"] for pkg in data["rows"]]
+    return [pkg["project"] for pkg in data["rows"][:limit]]
 
 # 2. Filter for pure Python packages
 def is_pure_python_package(package_name):
@@ -37,14 +49,11 @@ def is_pure_python_package(package_name):
 def clone_repository(repo_url, package_name):
     repo_path = SURVEY_DIR / package_name
     if repo_path.exists():
-        print(f"Repository for {package_name} already cloned. Skipping clone.")
         return repo_path
 
     try:
-        print(f"Cloning repository for {package_name}...")
         subprocess.run(["git", "clone", repo_url, str(repo_path)], check=True)
     except subprocess.CalledProcessError:
-        print(f"Failed to clone repository: {repo_url}")
         return None
     return repo_path
 
@@ -75,8 +84,8 @@ def analyze_repository(repo_path):
         )
         if result.returncode == 0:
             build_info["git_tag_version"] = True
-    except Exception as e:
-        print(f"Error checking git tags: {e}")
+    except Exception:
+        pass
 
     # Check pyproject.toml for build-backend and hatch-vcs
     pyproject_path = repo_path / "pyproject.toml"
@@ -88,8 +97,8 @@ def analyze_repository(repo_path):
                         build_info["build_backend"] = line.split("=")[1].strip().strip('"')
                     if "hatch-vcs" in line:
                         build_info["hatch_vcs"] = True
-        except Exception as e:
-            print(f"Error reading pyproject.toml: {e}")
+        except Exception:
+            pass
 
     # Check setup.py for setuptools_scm
     setup_path = repo_path / "setup.py"
@@ -99,43 +108,57 @@ def analyze_repository(repo_path):
                 for line in f:
                     if "setuptools_scm" in line:
                         build_info["setuptools_scm"] = True
-        except Exception as e:
-            print(f"Error reading setup.py: {e}")
+        except Exception:
+            pass
 
     return build_info
 
 # Main workflow
 def main():
-    packages = get_popular_packages()
-    pure_python_packages = [pkg for pkg in packages if is_pure_python_package(pkg)]
+    package_count = int(input("Enter the number of top packages to consider (default: 100): ") or DEFAULT_PACKAGE_COUNT)
+    packages = get_popular_packages(limit=package_count)
 
-    print(f"Found {len(packages)} popular packages, of which {len(pure_python_packages)} are pure python.")
+    print(f"Filtering {len(packages)} packages for pure Python compatibility...")
+    pure_python_packages = []
+    with ThreadPoolExecutor() as executor:
+        future_to_package = {executor.submit(is_pure_python_package, pkg): pkg for pkg in packages}
+        for future in tqdm(as_completed(future_to_package), total=len(packages), desc="Filtering"):
+            package = future_to_package[future]
+            if future.result():
+                pure_python_packages.append(package)
+
+    print(f"Found {len(pure_python_packages)} pure Python packages.")
     results = {}
-    for package in pure_python_packages:
-        print(f"Analyzing package: {package}")
+
+    def process_package(package):
         url = f"https://pypi.org/pypi/{package}/json"
         response = requests.get(url)
         data = response.json()
-
         repo_url = data["info"].get("project_urls", {}).get("Source")
         if not repo_url:
-            print(f"No source repository for {package}")
-            continue
+            return package, None
 
         repo_path = clone_repository(repo_url, package)
         if not repo_path:
-            continue
+            return package, None
 
-        print(f"Analyzing repository for {package}...")
         build_info = analyze_repository(repo_path)
-        results[package] = build_info
+        return package, build_info
+
+    print("Cloning and analyzing repositories...")
+    with ThreadPoolExecutor() as executor:
+        future_to_package = {executor.submit(process_package, pkg): pkg for pkg in pure_python_packages}
+        for future in tqdm(as_completed(future_to_package), total=len(pure_python_packages), desc="Analyzing"):
+            package, build_info = future.result()
+            if build_info:
+                results[package] = build_info
 
     # Save results to a JSON file
     results_path = SURVEY_DIR / "results.json"
     with open(results_path, "w") as f:
         json.dump(results, f, indent=4)
 
-    print("\nSurvey Results:")
+    print("\nSurvey Results saved to results.json.")
     for package, info in results.items():
         print(f"{package}: {info}")
 

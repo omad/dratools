@@ -3,6 +3,7 @@
 # dependencies = [
 #     "tqdm",
 #     "requests",
+#     "rich",
 # ]
 # ///
 import os
@@ -12,6 +13,8 @@ import subprocess
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from tqdm import tqdm
+from rich.console import Console
+from rich.table import Table
 
 # Create survey directory
 SURVEY_DIR = Path.home() / "pypisurvey"
@@ -19,6 +22,9 @@ SURVEY_DIR.mkdir(exist_ok=True)
 
 # Configurable number of packages to consider
 DEFAULT_PACKAGE_COUNT = 100
+
+# Initialize rich console
+console = Console()
 
 # 1. Get the most popular Python packages from PyPI
 def get_popular_packages(limit=DEFAULT_PACKAGE_COUNT):
@@ -52,9 +58,9 @@ def clone_repository(repo_url, package_name):
         return repo_path
 
     try:
-        subprocess.run(["git", "clone", repo_url, str(repo_path)], check=True)
-    except subprocess.CalledProcessError:
-        return None
+        subprocess.run(["git", "clone", repo_url, str(repo_path)], check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    except subprocess.CalledProcessError as e:
+        return str(e)
     return repo_path
 
 # 4. Analyze repository for build information
@@ -97,6 +103,8 @@ def analyze_repository(repo_path):
                         build_info["build_backend"] = line.split("=")[1].strip().strip('"')
                     if "hatch-vcs" in line:
                         build_info["hatch_vcs"] = True
+                    if "setuptools_scm" in line:
+                        build_info["setuptools_scm"] = True
         except Exception:
             pass
 
@@ -118,7 +126,7 @@ def main():
     package_count = int(input("Enter the number of top packages to consider (default: 100): ") or DEFAULT_PACKAGE_COUNT)
     packages = get_popular_packages(limit=package_count)
 
-    print(f"Filtering {len(packages)} packages for pure Python compatibility...")
+    console.print(f"[bold]Filtering {len(packages)} packages for pure Python compatibility...[/bold]")
     pure_python_packages = []
     with ThreadPoolExecutor() as executor:
         future_to_package = {executor.submit(is_pure_python_package, pkg): pkg for pkg in packages}
@@ -127,8 +135,9 @@ def main():
             if future.result():
                 pure_python_packages.append(package)
 
-    print(f"Found {len(pure_python_packages)} pure Python packages.")
+    console.print(f"[bold green]Found {len(pure_python_packages)} pure Python packages.[/bold green]")
     results = {}
+    failures = {}
 
     def process_package(package):
         url = f"https://pypi.org/pypi/{package}/json"
@@ -136,21 +145,25 @@ def main():
         data = response.json()
         repo_url = data["info"].get("project_urls", {}).get("Source")
         if not repo_url:
-            return package, None
+            return package, None, "No source repository URL"
 
         repo_path = clone_repository(repo_url, package)
+        if isinstance(repo_path, str):  # If error message returned
+            return package, None, repo_path
         if not repo_path:
-            return package, None
+            return package, None, "Unknown error"
 
         build_info = analyze_repository(repo_path)
-        return package, build_info
+        return package, build_info, None
 
-    print("Cloning and analyzing repositories...")
+    console.print("[bold]Cloning and analyzing repositories...[/bold]")
     with ThreadPoolExecutor() as executor:
         future_to_package = {executor.submit(process_package, pkg): pkg for pkg in pure_python_packages}
         for future in tqdm(as_completed(future_to_package), total=len(pure_python_packages), desc="Analyzing"):
-            package, build_info = future.result()
-            if build_info:
+            package, build_info, error = future.result()
+            if error:
+                failures[package] = error
+            elif build_info:
                 results[package] = build_info
 
     # Save results to a JSON file
@@ -158,9 +171,50 @@ def main():
     with open(results_path, "w") as f:
         json.dump(results, f, indent=4)
 
-    print("\nSurvey Results saved to results.json.")
+    console.print("\n[bold green]Survey Results saved to results.json.[/bold green]")
+
+    # Display results table
+    table = Table(title="Survey Results")
+    table.add_column("Package", style="cyan", no_wrap=True)
+    table.add_column("Build Backend", style="magenta")
+    table.add_column("Setuptools SCM", justify="center")
+    table.add_column("Hatch VCS", justify="center")
+
     for package, info in results.items():
-        print(f"{package}: {info}")
+        table.add_row(
+            package,
+            info.get("build_backend", "N/A"),
+            "Yes" if info.get("setuptools_scm") else "No",
+            "Yes" if info.get("hatch_vcs") else "No",
+        )
+
+    console.print(table)
+
+    # Display failures table
+    if failures:
+        failure_table = Table(title="Failures")
+        failure_table.add_column("Package", style="red", no_wrap=True)
+        failure_table.add_column("Reason", style="yellow")
+
+        for package, reason in failures.items():
+            failure_table.add_row(package, reason)
+
+        console.print(failure_table)
+
+    # Display summary statistics
+    summary_table = Table(title="Summary Statistics")
+    summary_table.add_column("Metric", style="green")
+    summary_table.add_column("Count", justify="right")
+
+    build_backends = len(set(info["build_backend"] for info in results.values() if info.get("build_backend")))
+    setuptools_scm_count = sum(1 for info in results.values() if info.get("setuptools_scm"))
+    hatch_vcs_count = sum(1 for info in results.values() if info.get("hatch_vcs"))
+
+    summary_table.add_row("Unique Build Backends", str(build_backends))
+    summary_table.add_row("Uses Setuptools SCM", str(setuptools_scm_count))
+    summary_table.add_row("Uses Hatch VCS", str(hatch_vcs_count))
+
+    console.print(summary_table)
 
 if __name__ == "__main__":
     main()

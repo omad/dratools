@@ -143,7 +143,20 @@ def main():
         url = f"https://pypi.org/pypi/{package}/json"
         response = requests.get(url)
         data = response.json()
-        repo_url = data["info"].get("project_urls", {}).get("Source")
+        repo_urls = data["info"].get("project_urls", {})
+        repo_url = None
+
+        # Match a source/repo URL or GitHub project link
+        for name, link in repo_urls.items():
+            if "source" in name.lower() or "repo" in name.lower() or (
+              "github.com" in link 
+              and not "/blob/" in link 
+              and not link.endswith("/issues")
+              and not "/actions" in link
+              and "/sponsors/" not in link):
+                repo_url = link
+                break
+
         if not repo_url:
             return package, None, "No source repository URL"
 

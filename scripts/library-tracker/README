@@ -1,0 +1,16 @@
+
+
+Extract library users into a CSV using
+
+
+```bash
+op item list --format json |
+ jq '[ .[] | select(.title | contains("Library")) ]' |
+ op item get - --reveal --format json |
+ jq -r '(. | [
+         (.title | split(" ")[-1]),
+         (.fields[] | select(.id == "username") | .value // ""),
+         (.fields[] | select(.id == "password") | .value // "")
+       ]
+     ) | @csv '
+```

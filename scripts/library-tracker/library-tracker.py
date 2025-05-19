@@ -1,3 +1,4 @@
+#!/usr/bin/env uv run --script
 # /// script
 # requires-python = ">=3.13"
 # dependencies = [
@@ -11,6 +12,7 @@
 import os
 from datetime import datetime
 import requests
+import csv
 from bs4 import BeautifulSoup
 from dotenv import load_dotenv
 import pandas as pd
@@ -38,6 +40,36 @@ class LibrariesACTTracker:
                 credentials.append(member)
         
         return credentials
+
+    def load_users(self):
+        """Loads user data from a CSV file into a list of dictionaries."""
+
+        home_dir = os.path.expanduser("~")
+        csv_file_path = os.path.join(home_dir, "library_users.csv")
+
+        user_list = []
+        try:
+            with open(csv_file_path, 'r') as csvfile:
+                reader = csv.reader(csvfile)
+                for row in reader:
+                    if len(row) == 3:  # Ensure each row has the expected number of columns
+                        name, username, password = row
+                        user_list.append({
+                            'name': name,
+                            'username': username,
+                            'password': password
+                        })
+                    else:
+                        print(f"Skipping invalid row: {row}")  # Handle rows with unexpected number of columns
+        except FileNotFoundError:
+            print(f"Error: File not found at {csv_file_path}")
+            return None  # or raise the exception, depending on desired behavior
+        except Exception as e:
+            print(f"An error occurred: {e}")
+            return None
+
+
+        return user_list
     
     def login(self, username: str, password: str) -> bool:
         """Log into Libraries ACT website."""
@@ -213,7 +245,8 @@ def main():
     tracker = LibrariesACTTracker()
     
     # Load credentials
-    family_credentials = tracker.load_family_credentials()
+    # family_credentials = tracker.load_family_credentials()
+    family_credentials = tracker.load_users()
     
     # Track loans for each family member
     all_loans = {}

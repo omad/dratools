@@ -1,10 +1,12 @@
 import zlib
 import os
 import sys
+from collections import defaultdict
 
 def display_sphinx_inventory(filepath):
     """
-    Parses and displays the contents of a Sphinx objects.inv file.
+    Parses and displays the contents of a Sphinx objects.inv file,
+    providing a comprehensive summary of item types, counts, and examples.
     """
     print(f"--- Displaying Sphinx Inventory: {filepath} ---")
 
@@ -44,24 +46,20 @@ def display_sphinx_inventory(filepath):
             decoded_content = decompressed_data.decode('utf-8')
 
             # Parse the decompressed content line by line
-            inventory_items = []
+            inventory_by_type = defaultdict(list) # Stores items grouped by their type
+            total_items = 0
+
             for line in decoded_content.strip().split('\n'):
-                # Each line is expected to be: domain:role:name type priority uri dispname
-                # We use split(None, 4) to split by any whitespace, at most 4 times,
-                # ensuring that uri and dispname parts are kept together even if they contain spaces.
-                parts = line.split(None, 4)
+                parts = line.split(None, 4) # Split by whitespace, max 4 times
 
                 if len(parts) == 5:
                     full_name, obj_type, priority_str, uri, dispname = parts
 
-                    # Extract the simple name from the full_name (e.g., 'os' from 'py:module:os')
                     simple_name = full_name.split(':')[-1]
 
-                    # Substitute $name in URI if present
                     if '$' in uri:
                         uri = uri.replace('$name', simple_name)
 
-                    # Handle display name if it's '-'
                     if dispname == '-':
                         dispname = simple_name
 
@@ -70,28 +68,45 @@ def display_sphinx_inventory(filepath):
                     except ValueError:
                         priority = -1 # Indicate parse error
 
-                    inventory_items.append({
+                    item = {
                         'full_name': full_name,
                         'type': obj_type,
                         'priority': priority,
                         'uri': uri,
                         'dispname': dispname
-                    })
+                    }
+                    inventory_by_type[obj_type].append(item)
+                    total_items += 1
                 else:
                     print(f"Warning: Skipping malformed line in inventory data: '{line}' (parts: {len(parts)})")
 
-            print(f"\n--- Parsed Inventory Items ({len(inventory_items)} total) ---")
-            # Print a few example items
-            for i, item in enumerate(inventory_items[:25]): # Display first 25 items
-                print(f"\n  Item {i+1}:")
-                print(f"    Full Name: {item['full_name']}")
-                print(f"    Type:      {item['type']}")
-                print(f"    URI:       {item['uri']}")
-                print(f"    Display:   {item['dispname']}")
-                print(f"    Priority:  {item['priority']}")
-            if len(inventory_items) > 25:
-                print(f"\n... and {len(inventory_items) - 25} more items.")
-            print("-" * 30)
+            print(f"\n--- Inventory Summary ({total_items} total items) ---")
+
+            if not inventory_by_type:
+                print("No inventory items found.")
+                return
+
+            # Sort types alphabetically for consistent output
+            sorted_types = sorted(inventory_by_type.keys())
+
+            for obj_type in sorted_types:
+                items_of_type = inventory_by_type[obj_type]
+                count = len(items_of_type)
+                print(f"\n--- Type: '{obj_type}' ({count} items) ---")
+                
+                # Display up to 3 examples for each type
+                examples_to_show = 3
+                for i, item in enumerate(items_of_type[:examples_to_show]):
+                    print(f"  Example {i+1}:")
+                    print(f"    Full Name: {item['full_name']}")
+                    print(f"    URI:       {item['uri']}")
+                    print(f"    Display:   {item['dispname']}")
+                
+                if count > examples_to_show:
+                    print(f"  ... and {count - examples_to_show} more of this type.")
+                print("-" * (len(obj_type) + 12)) # Dynamic separator length
+
+            print("\n--- End of Summary ---")
 
     except FileNotFoundError:
         print(f"Error: The file '{filepath}' was not found.")
@@ -103,12 +118,6 @@ def display_sphinx_inventory(filepath):
         print(f"An unexpected error occurred: {e}")
 
 if __name__ == "__main__":
-    # --- Example Usage ---
-    # 1. You can pass the path to your objects.inv file as a command-line argument:
-    #    python your_script_name.py path/to/your/docs/_build/html/objects.inv
-
-    # 2. Or, if no argument is given, it will create a dummy objects.inv for demonstration.
-
     if len(sys.argv) > 1:
         inventory_file_path = sys.argv[1]
         display_sphinx_inventory(inventory_file_path)
@@ -118,28 +127,28 @@ if __name__ == "__main__":
 
         dummy_filepath = "dummy_objects.inv"
 
-        # Content for the header (plain text)
         dummy_header = """# Sphinx inventory version 2
 # Project: Demo Project
 # Version: 0.1
 # The remainder of this file is compressed using zlib.
 """
 
-        # Content for the inventory data (to be compressed)
-        # Each line represents an inventory item:
-        # domain:role:name type priority uri dispname
         dummy_inventory_data = """py:module:my_project.module module 1 ../module.html my_project.module
 py:function:my_project.module.hello function 1 ../module.html#hello hello
 py:class:my_project.MyClass class 1 ../module.html#MyClass MyClass
 py:method:my_project.MyClass.do_something method 1 ../module.html#my_project.MyClass.do_something do_something
 std:doc:introduction doc 1 ../introduction.html -
+std:doc:getting_started doc 1 ../getting_started.html Getting Started
+std:doc:advanced_topics doc 1 ../advanced.html Advanced Topics
 std:label:welcome_label label 1 ../index.html#welcome_label Welcome!
+std:label:setup_guide label 1 ../installation.html#setup_guide Setup Guide
 py:exception:MyError exception 1 ../api.html#MyError MyError
+py:data:VERSION data 1 ../config.html#VERSION VERSION
 std:term:important_term term 0 ../glossary.html#important_term important term
+std:term:another_term term 0 ../glossary.html#another_term another term
 """
 
         try:
-            # Write the dummy file
             with open(dummy_filepath, 'wb') as f:
                 f.write(dummy_header.encode('utf-8'))
                 f.write(zlib.compress(dummy_inventory_data.encode('utf-8')))
@@ -149,8 +158,7 @@ std:term:important_term term 0 ../glossary.html#important_term important term
         except Exception as e:
             print(f"Failed to create or process dummy file: {e}")
         finally:
-            # Clean up the dummy file
+            # os.remove(dummy_filepath) # Uncomment to remove the dummy file after execution
             if os.path.exists(dummy_filepath):
-                # os.remove(dummy_filepath) # Uncomment to remove the dummy file after execution
                 print(f"Dummy file '{dummy_filepath}' not removed. You can inspect it manually.")
 

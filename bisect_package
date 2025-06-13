@@ -1,0 +1,295 @@
+#!/usr/bin/env -S uv run --script
+# /// script
+# requires-python = ">=3.8"
+# dependencies = [
+#   "requests<3",
+#   "click>=8.0",
+#   "packaging",
+#   "rich",
+# ]
+# ///
+
+import json
+import os
+import subprocess
+import sys
+from functools import lru_cache
+from pathlib import Path
+
+import requests
+import click
+from packaging.version import parse as parse_version
+from rich.console import Console
+from rich.text import Text
+
+# --- Constants ---
+PYPI_JSON_URL = "https://pypi.org/pypi/{}/json"
+console = Console()
+
+# --- Helper Functions ---
+
+@lru_cache(maxsize=1)
+def get_all_package_versions(package_name: str, initial_version_str: str) -> list[str]:
+    """
+    Fetches all package versions from PyPI, filters them from initial_version, and sorts them.
+    Caches the result for efficiency.
+    """
+    console.print(f"Fetching package versions for '[bold green]{package_name}[/bold green]' from PyPI...")
+    try:
+        response = requests.get(PYPI_JSON_URL.format(package_name), timeout=10)
+        response.raise_for_status()  # Raise an exception for bad status codes
+        package_data = response.json()
+    except requests.exceptions.RequestException as e:
+        console.print(f"[bold red]Error:[/bold red] Fetching package data from PyPI: {e}", file=sys.stderr)
+        sys.exit(1)
+
+    versions = []
+    initial_version = parse_version(initial_version_str)
+
+    for version_str in package_data["releases"]:
+        try:
+            version = parse_version(version_str)
+            # Only include versions greater than or equal to the initial_version
+            if version >= initial_version:
+                versions.append(version)
+        except Exception:
+            # Ignore invalid version strings that packaging cannot parse
+            pass
+
+    if not versions:
+        console.print(f"[bold red]Error:[/bold red] No versions found for '[bold green]{package_name}[/bold green]' equal to or newer than '[bold blue]{initial_version_str}[/bold blue]'. "
+                      "Please check the package name and initial version, or your network connection.", file=sys.stderr)
+        sys.exit(1)
+
+    versions.sort()
+    console.print(f"Found [bold yellow]{len(versions)}[/bold yellow] versions from '[bold blue]{initial_version_str}[/bold blue]' to latest.")
+    return [str(v) for v in versions]
+
+# --- Core Bisection Logic ---
+
+def run_test(
+    version: str,
+    package_name: str,
+    test_command: tuple[str, ...], # Click passes nargs=-1 as tuple
+) -> bool:
+    """
+    Installs the specified package version and runs the test command.
+    Returns True if the test passes (exit code 0), False otherwise.
+    Assumes uv is in PATH and the current shell environment is active.
+    """
+    console.print(f"\n[bold magenta]--- Testing {package_name}=={version} ---[/bold magenta]")
+
+    current_env = os.environ.copy()
+
+    # 1. Uninstall existing package if any
+    try:
+        console.print(f"Uninstalling [bold cyan]{package_name}[/bold cyan]...")
+        subprocess.run(
+            ["uv", "pip", "uninstall", "-y", package_name],
+            check=False,  # Don't fail if package isn't installed
+            capture_output=True,
+            env=current_env
+        )
+    except FileNotFoundError:
+        console.print("[bold red]Error:[/bold red] 'uv' command not found. Please ensure uv is in your system's PATH.", file=sys.stderr)
+        sys.exit(1)
+    except Exception as e:
+        console.print(f"[bold red]Warning:[/bold red] Failed to uninstall previous package version: {e}", file=sys.stderr)
+
+    # 2. Install the target version
+    try:
+        console.print(f"Installing [bold cyan]{package_name}=={version}[/bold cyan] using uv...")
+        install_cmd = [
+            "uv",
+            "pip",
+            "install",
+            f"{package_name}=={version}"
+        ]
+        install_result = subprocess.run(
+            install_cmd,
+            check=True,  # This *must* pass for the test to be valid
+            capture_output=True,
+            env=current_env
+        )
+        console.print("[bold green]Installation successful.[/bold green]")
+        if install_result.stdout:
+            console.print(f"[dim]Install stdout:[/dim]\n[dim]{install_result.stdout.decode()}[/dim]")
+        if install_result.stderr:
+            console.print(f"[dim]Install stderr:[/dim]\n[dim]{install_result.stderr.decode()}[/dim]")
+
+    except subprocess.CalledProcessError as e:
+        console.print(f"[bold red]Error:[/bold red] Installing [bold cyan]{package_name}=={version}[/bold cyan]: {e}", file=sys.stderr)
+        console.print(f"[dim]Install stdout:[/dim]\n[dim]{e.stdout.decode()}[/dim]", file=sys.stderr)
+        console.print(f"[dim]Install stderr:[/dim]\n[dim]{e.stderr.decode()}[/dim]", file=sys.stderr)
+        console.print(f"[bold red]Treating {version} as FAILING due to installation error.[/bold red]")
+        return False
+    except FileNotFoundError:
+        console.print("[bold red]Error:[/bold red] 'uv' command not found. Please ensure uv is in your system's PATH.", file=sys.stderr)
+        sys.exit(1)
+    except Exception as e:
+        console.print(f"[bold red]An unexpected error occurred during installation:[/bold red] {e}", file=sys.stderr)
+        console.print(f"[bold red]Treating {version} as FAILING due to unexpected installation error.[/bold red]")
+        return False
+
+    # 3. Run the test command
+    console.print(f"Running test command: '[bold white]{' '.join(test_command)}[/bold white]'")
+    try:
+        test_result = subprocess.run(
+            list(test_command), # Convert tuple from click to list for subprocess.run
+            check=False, # We want to capture the exit code, not raise an error on non-zero
+            capture_output=True,
+            env=current_env
+        )
+        if test_result.stdout:
+            console.print(f"[dim]Test stdout:[/dim]\n[dim]{test_result.stdout.decode()}[/dim]")
+        if test_result.stderr:
+            console.print(f"[dim]Test stderr:[/dim]\n[dim]{test_result.stderr.decode()}[/dim]")
+        
+        if test_result.returncode == 0:
+            console.print(f"Test for [bold green]{version}[/bold green] [bold green]PASSED[/bold green].")
+            return True
+        else:
+            console.print(f"Test for [bold red]{version}[/bold red] [bold red]FAILED[/bold red] (exit code {test_result.returncode}).")
+            return False
+    except FileNotFoundError:
+        console.print(f"[bold red]Error:[/bold red] Test command '{test_command[0]}' not found.", file=sys.stderr)
+        console.print("Please ensure the test command is correct and available in your current environment's PATH.", file=sys.stderr)
+        sys.exit(1)
+    except Exception as e:
+        console.print(f"[bold red]An unexpected error occurred while running test command:[/bold red] {e}", file=sys.stderr)
+        console.print(f"[bold red]Treating {version} as FAILING due to unexpected test error.[/bold red]")
+        return False
+
+def bisect_versions(
+    versions: list[str],
+    package_name: str,
+    test_command: tuple[str, ...],
+) -> str | None:
+    """
+    Performs a bisection search to find the first failing version.
+    Assumes versions[0] is 'good' and versions[N-1] is 'bad' (or potentially bad).
+    """
+    low_idx = 0
+    high_idx = len(versions) - 1
+
+    # Edge case: If only one version, test it directly
+    if len(versions) == 1:
+        console.print(f"Only one version ([bold blue]{versions[0]}[/bold blue]) in range. Testing it now...")
+        if run_test(versions[0], package_name, test_command):
+            console.print(f"Version [bold green]{versions[0]}[/bold green] [bold green]PASSED[/bold green]. No breaking version found in the range.")
+            return None
+        else:
+            console.print(f"Version [bold red]{versions[0]}[/bold red] [bold red]FAILED[/bold red]. This is the first failing version.")
+            return versions[0]
+
+    # Pre-check the initial (assumed good) version
+    console.print(f"\n[bold yellow]--- Initial check: {package_name}=={versions[low_idx]} ---[/bold yellow]")
+    if not run_test(versions[low_idx], package_name, test_command):
+        console.print(f"\n[bold red]Error:[/bold red] Initial version '[bold blue]{versions[low_idx]}[/bold blue]' is already failing. "
+              "Please provide an initial version that is known to pass.", file=sys.stderr)
+        sys.exit(1)
+    console.print(f"Initial version '[bold green]{versions[low_idx]}[/bold green]' is confirmed to be [bold green]GOOD[/bold green].")
+
+    # Pre-check the latest (assumed bad or potentially bad) version
+    console.print(f"\n[bold yellow]--- Latest version check: {package_name}=={versions[high_idx]} ---[/bold yellow]")
+    if run_test(versions[high_idx], package_name, test_command):
+        console.print(f"\n[bold green]All versions from '[bold blue]{versions[0]}[/bold blue]' to '[bold blue]{versions[high_idx]}[/bold blue]' [bold green]PASSED[/bold green]. "
+              "No breaking change found in this range.[/bold green]")
+        return None
+    console.print(f"Latest version '[bold red]{versions[high_idx]}[/bold red]' is confirmed to be [bold red]BAD[/bold red]. Starting bisection...")
+
+
+    # Bisection loop
+    # Invariant: versions[low_idx] is GOOD, versions[high_idx] is BAD
+    while high_idx - low_idx > 1:
+        mid_idx = (low_idx + high_idx) // 2
+        mid_version = versions[mid_idx]
+        console.print(f"\n[bold purple]Bisecting range:[/bold purple] GOOD [bold green]{versions[low_idx]}[/bold green] ({low_idx}) - BAD [bold red]{versions[high_idx]}[/bold red] ({high_idx})")
+        console.print(f"Testing middle version: [bold blue]{mid_version}[/bold blue] ({mid_idx})")
+
+        if run_test(mid_version, package_name, test_command):
+            low_idx = mid_idx
+            console.print(f"Version [bold green]{mid_version}[/bold green] is [bold green]GOOD[/bold green].")
+        else:
+            high_idx = mid_idx
+            console.print(f"Version [bold red]{mid_version}[/bold red] is [bold red]BAD[/bold red].")
+
+    # Loop ends when high_idx - low_idx == 1
+    # At this point, versions[low_idx] is the last known good, and versions[high_idx] is the first known bad.
+    first_bad_version = versions[high_idx]
+    last_good_version = versions[low_idx]
+
+    console.print(f"\n[bold underline]Bisection complete![/bold underline]")
+    console.print(f"The last known good version is: [bold green]{last_good_version}[/bold green]")
+    console.print(f"The first breaking version is: [bold red]{first_bad_version}[/bold red]")
+    
+    return first_bad_version
+
+# --- Main CLI Logic ---
+
+@click.command()
+@click.argument("package_name", type=str)
+@click.argument("start_version", type=str)
+@click.argument("test_command", nargs=-1, type=str)
+def bisect_package(package_name: str, start_version: str, test_command: tuple[str, ...]):
+    """
+    Bisect package versions to find the one causing tests to break.
+
+    It is assumed that 'uv' is available in your PATH and you are running this
+    script within a uv-managed virtual environment or a shell where `uv pip install`
+    affects the environment you intend to test.
+
+    Arguments:
+
+    PACKAGE_NAME: The name of the Python package (e.g., 'requests').
+
+    START_VERSION: The initial version string to start bisection from.
+                   This version MUST be known to pass your tests.
+
+    TEST_COMMAND: The CLI command to run (e.g., 'pytest' or 'python my_test_script.py').
+                  The command's exit code determines pass/fail (0 for pass, non-zero for fail).
+                  Example: 'python bisect_package.py requests 2.20.0 pytest -k "my_feature"'
+    """
+    if not test_command:
+        console.print("[bold red]Error:[/bold red] A test command is required.", file=sys.stderr)
+        sys.exit(1)
+
+    # Validate start_version parsing early
+    try:
+        parse_version(start_version)
+    except Exception:
+        console.print(f"[bold red]Error:[/bold red] Invalid start_version format: '[bold blue]{start_version}[/bold blue]'. "
+                      "Please provide a valid PEP 440 compliant version string.", file=sys.stderr)
+        sys.exit(1)
+
+    console.print(f"Starting bisection for package: [bold green]{package_name}[/bold green]")
+    console.print(f"Initial known-good version: [bold blue]{start_version}[/bold blue]")
+    console.print(f"Test command: [bold white]{' '.join(test_command)}[/bold white]")
+    console.print("[bold yellow]Please ensure 'uv' is in your PATH and your current shell environment is prepared for testing.[/bold yellow]")
+
+    all_versions = get_all_package_versions(package_name, start_version)
+
+    if not all_versions:
+        console.print("[bold red]No versions found to bisect. Exiting.[/bold red]", file=sys.stderr)
+        sys.exit(0)
+
+    # Ensure start_version is in the list and is the first element
+    # If start_version is not found, get_all_package_versions already exits
+    if str(parse_version(start_version)) != all_versions[0]:
+        console.print(f"[bold yellow]Warning:[/bold yellow] Start version '[bold blue]{start_version}[/bold blue]' not found as the first version in filtered list. Using '[bold blue]{all_versions[0]}[/bold blue]' as effective start.", file=sys.stderr)
+
+    breaking_version = bisect_versions(
+        all_versions,
+        package_name,
+        test_command,
+    )
+
+    if breaking_version:
+        console.print(f"\n[bold green]✨ Found breaking version:[/bold green] [bold red]{breaking_version}[/bold red] ✨")
+    else:
+        console.print("\n[bold green]🎉 No breaking version found in the specified range. All tests passed! 🎉[/bold green]")
+
+
+if __name__ == "__main__":
+    bisect_package()
+

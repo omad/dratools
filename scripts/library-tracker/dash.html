@@ -1,0 +1,1310 @@
+<!DOCTYPE html>\r\n<html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:x="http://www.w3.org/1999/xhtml"
+    xmlns:msxsl="urn:schemas-microsoft-com:xslt" xmlns:civica="http://www.civica.com">
+
+<head prefix="og: http://ogp.me/ns# books: http://ogp.me/ns/books#" data-cookie="0">
+    <meta charset="utf-8" />
+    <meta http-equiv="x-ua-compatible" content="ie=edge" />
+    <title>Login | Libraries ACT</title>
+    <script src="/spyscripts/cookie.js"></script><!-- Matomo -->
+    <script
+        type="text/javascript">\r\n        var _paq = _paq || []; \r\n(function () {
+            \r\n        var u = \'https://stats2.spydus.com/piwik/\';\r\n        _paq.push([\'setSiteId\', 72]);\r\n        _paq.push([\'setTrackerUrl\', u + \'piwik.php\']);\r\n        \r\n        _paq.push([\'trackPageView\']);\r\n        _paq.push([\'enableLinkTracking\']);\r\n        var d = document, g = d.createElement(\'script\'), s = d.getElementsByTagName(\'script\')[0];\r\n        g.type = \'text/javascript\';\r\n        g.defer = true;\r\n        g.async = true;\r\n        g.src = u + \'piwik.js\';\r\n        s.parentNode.insertBefore(g, s);\r\n        })();\r\n      </script>
+    <!-- End Matomo Code -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="robots" content="noindex, follow" />
+    <meta property="og:image"
+        content="https://librariesact.spydus.com/api/maintenance/1.0/imagebrowser/image?blobName=fa98bee2-705a-4369-8a9b-f2256898c475.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:site_name" content="Libraries ACT" />
+    <meta property="og:locale" content="en-AU" />
+    <script src="/docs/OPAC/js/modernizr-spydus.js"></script>
+    <link href="/docs/OPAC/bootstrap-5.3.3-dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="/docs/OPAC/css/kendo.default-main.css" rel="stylesheet" />
+    <link href="/docs/OPAC/css/spydus.css" rel="stylesheet" />
+    <link href="/docs/OPAC/css/jssocials.css" rel="stylesheet" />
+    <link href="/docs/OPAC/css/jssocials-theme-plain.css" rel="stylesheet" />
+    <script src="/docs/OPAC/js/timeout.js"></script>
+    <script
+        defer="defer">\r\n                setupTimeout(900, 20, \'/cgi-bin/spydus.exe/MSGTRN/OPAC/TIMEOUT\');\r\n              </script>
+    <style type="text/css">
+        \r\n :root {
+            \r\n --spy-body-background-color: rgba(255, 255, 255, 1);
+            \r\n --spy-body-bg-text-color: rgba(38, 38, 38, 1);
+            \r\n --spy-body-bg-text-color-rgb: 38, 38, 38;
+            \r\n --spy-primary-color: rgba(105, 35, 103, 1);
+            \r\n --spy-primary-color-rgb: 105, 35, 103;
+            \r\n --spy-primary-hover-color: rgba(105, 35, 103, 1);
+            \r\n --spy-primary-hover-color-rgb: 105, 35, 103;
+            \r\n --spy-primary-bg-text-color: rgba(255, 255, 255, 1);
+            \r\n --spy-primary-bg-text-color-rgb: 255, 255, 255;
+            \r\n --spy-primary-hover-bg-text-color: rgba(255, 255, 255, 1);
+            \r\n --spy-primary-hover-bg-text-color-rgb: 255, 255, 255;
+            \r\n --spy-secondary-color: rgba(88, 89, 91, 1);
+            \r\n --spy-secondary-color-rgb: 88, 89, 91;
+            \r\n --spy-secondary-hover-color: rgba(88, 89, 91, 1);
+            \r\n --spy-secondary-hover-color-rgb: 88, 89, 91;
+            \r\n --spy-secondary-bg-text-color: rgba(255, 255, 255, 1);
+            \r\n --spy-secondary-bg-text-color-rgb: 255, 255, 255;
+            \r\n --spy-secondary-hover-bg-text-color: rgba(255, 255, 255, 1);
+            \r\n --spy-secondary-hover-bg-text-color-rgb: 255, 255, 255;
+            \r\n --spy-copyright-bg-color: rgba(105, 35, 103, 1);
+            \r\n --spy-copyright-bg-color-rgb: 105, 35, 103;
+            \r\n --spy-copyright-text-color: rgba(0, 0, 0, 1);
+            \r\n --spy-copyright-text-color-rgb: 0, 0, 0;
+            \r\n --spy-small-text-color: rgba(143, 43, 140, 1);
+            \r\n --spy-small-text-color-rgb: 143, 43, 140;
+            \r\n --spy-highlight-primary-color: rgba(171, 122, 169, 1);
+            \r\n --spy-highlight-primary-color-rgb: 171, 122, 169;
+            \r\n --spy-highlight-primary-hover-color: rgba(143, 43, 140, 1);
+            \r\n --spy-highlight-primary-hover-color-rgb: 143, 43, 140;
+            \r\n --spy-highlight-primary-bg-text-color: rgba(255, 255, 255, 1);
+            \r\n --spy-highlight-primary-bg-text-color-rgb: 255, 255, 255;
+            \r\n --spy-highlight-secondary-color: rgba(171, 122, 169, 1);
+            \r\n --spy-highlight-secondary-color-rgb: 171, 122, 169;
+            \r\n --spy-highlight-secondary-hover-color: rgba(171, 122, 169, 1);
+            \r\n --spy-highlight-secondary-hover-color-rgb: 171, 122, 169;
+            \r\n --spy-highlight-secondary-bg-text-color: rgba(255, 255, 255, 1);
+            \r\n --spy-highlight-secondary-bg-text-color-rgb: 255, 255, 255;
+            \r\n --spy-secondary-lightbg-text-color: rgba(89, 89, 89, 1);
+            \r\n --spy-secondary-lightbg-text-color-rgb: 89, 89, 89;
+            \r\n --spy-breadcrumb-main-color: rgba(88, 89, 91, 1);
+            \r\n --spy-breadcrumb-main-color-rgb: 88, 89, 91;
+            \r\n --spy-breadcrumb-hover-color: rgba(24, 24, 24, 1);
+            \r\n --spy-breadcrumb-hover-color-rgb: 24, 24, 24;
+            \r\n --spy-button-hover-shadow-color: rgba(69, 143, 57, 1);
+            \r\n --spy-button-hover-shadow-color-rgb: 69, 143, 57;
+            \r\n --spy-info-light-color: rgba(0, 152, 170, 0.102);
+            \r\n --spy-info-light-color-rgb: 0, 152, 170;
+            \r\n --spy-info-dark-color: rgba(0, 0, 0, 1);
+            \r\n --spy-info-dark-color-rgb: 0, 0, 0;
+            \r\n --spy-update-light-color: rgba(143, 43, 140, 0.2);
+            \r\n --spy-update-light-color-rgb: 143, 43, 140;
+            \r\n --spy-update-dark-color: rgba(0, 0, 0, 1);
+            \r\n --spy-update-dark-color-rgb: 0, 0, 0;
+            \r\n --spy-success-light-color: rgba(69, 143, 57, 0.2);
+            \r\n --spy-success-light-color-rgb: 69, 143, 57;
+            \r\n --spy-success-dark-color: rgba(0, 0, 0, 1);
+            \r\n --spy-success-dark-color-rgb: 0, 0, 0;
+            \r\n --spy-danger-light-color: rgba(255, 0, 0, 0.17);
+            \r\n --spy-danger-light-color-rgb: 255, 0, 0;
+            \r\n --spy-danger-dark-color: rgba(177, 16, 48, 1);
+            \r\n --spy-danger-dark-color-rgb: 177, 16, 48;
+            \r\n --spy-warning-light-color: rgba(238, 210, 127, 1);
+            \r\n --spy-warning-light-color-rgb: 238, 210, 127;
+            \r\n --spy-warning-dark-color: rgba(0, 0, 0, 1);
+            \r\n --spy-warning-dark-color-rgb: 0, 0, 0;
+            \r\n --spy-disable-primary-color: rgba(181, 181, 181, 1);
+            \r\n --spy-disable-primary-color-rgb: 181, 181, 181;
+            \r\n --spy-list-active-color: rgba(242, 242, 242, 1);
+            \r\n --spy-list-active-color-rgb: 242, 242, 242;
+            \r\n --spy-list-hover-color: rgba(230, 231, 232, 1);
+            \r\n --spy-list-hover-color-rgb: 230, 231, 232;
+            \r\n --spy-control-border-color: rgba(206, 212, 218, 1);
+            \r\n --spy-control-border-color-rgb: 206, 212, 218;
+            \r\n\t\t--spy-control-border-hover-color: rgba(105, 35, 103, 1);
+            \r\n\t\t--spy-control-border-hover-color-rgb: 105, 35, 103;
+            \r\n\t\t--bs-primary: rgba(105, 35, 103, 1);
+            \r\n --bs-primary-rgb: 105, 35, 103;
+            \r\n --bs-secondary: rgba(88, 89, 91, 1);
+            \r\n --bs-secondary-rgb: 88, 89, 91;
+            \r\n --bs-danger: rgba(177, 16, 48, 1);
+            \r\n --bs-danger-rgb: 177, 16, 48;
+            \r\n --bs-success: rgba(0, 0, 0, 1);
+            \r\n --bs-success-rgb: 0, 0, 0;
+            \r\n --bs-info: rgba(0, 0, 0, 1);
+            \r\n --bs-info-rgb: 0, 0, 0;
+            \r\n --bs-warning: rgba(0, 0, 0, 1);
+            \r\n --bs-warning-rgb: 0, 0, 0;
+            \r\n --bs-card-color: rgba(38, 38, 38, 1);
+            \r\n --bs-body-color: rgba(38, 38, 38, 1);
+            \r\n --bs-list-group-bg: rgba(255, 255, 255, 1);
+            \r\n --spy-header-height: 45px;
+            \r\n
+        }
+
+        \r\n\r\n html {
+            \r\n font-size: 14px;
+            \r\n
+        }
+
+        \r\n\r\n body {
+            \r\n background-color: rgba(255, 255, 255, 1);
+            \r\n color: rgba(38, 38, 38, 1);
+            \r\n
+        }
+
+        \r\n\r\n h1,
+        .h1 {
+            \r\n font-size: 1.75rem;
+            \r\n
+        }
+
+        \r\n\r\n h2,
+        .h2 {
+            \r\n font-size: 1.5rem;
+            \r\n
+        }
+
+        \r\n\r\n h3,
+        .h3 {
+            \r\n font-size: 1.375rem;
+            \r\n
+        }
+
+        \r\n\r\n h4,
+        .h4 {
+            \r\n font-size: 1.25rem;
+            \r\n
+        }
+
+        \r\n\r\n h5,
+        .h5 {
+            \r\n font-size: 1.125rem;
+            \r\n
+        }
+
+        \r\n\r\n a:hover {
+            \r\n color: rgba(143, 43, 140, 1);
+            \r\n
+        }
+
+        \r\n\r\n header .header-background-image {
+            \r\n background-color: rgba(143, 43, 140, 1);
+            \r\n \r\n background-image: none;
+            \r\n \r\n
+        }
+
+        \r\n\r\n header .header-navbar-full {
+            \r\n background-color: rgba(143, 43, 140, 1);
+            \r\n --spy-breadcrumb-hover-color: rgba(255, 255, 255, 1);
+            \r\n --spy-primary-color: rgba(207, 177, 209, 1);
+            \r\n --spy-primary-color-rgb: 207, 177, 209;
+            \r\n --spy-primary-hover-color: rgba(143, 43, 140, 1);
+            \r\n --spy-primary-hover-color-rgb: 143, 43, 140;
+            \r\n --spy-primary-bg-text-color: rgba(105, 35, 103, 1);
+            \r\n --spy-primary-bg-text-color-rgb: 105, 35, 103;
+            \r\n
+        }
+
+        \r\n \r\n @media (min-width: 992px) {
+            \r\n header .header-navbar-full .btn-outline-primary:hover {
+                \r\n background-color: rgba(143, 43, 140, 1);
+                \r\n
+            }
+
+            \r\n
+        }
+
+        \r\n \r\n\r\n header .header-navbar-full .offcanvas.show .offcanvas-header,
+        \r\n header .header-navbar-full .offcanvas.show .offcanvas-body {
+            \r\n background-color: rgba(143, 43, 140, 1);
+            \r\n
+        }
+
+        \r\n\r\n header .header-library-name {
+            \r\n font-size: 20px;
+            \r\n font-weight: 600;
+            \r\n color: rgba(105, 35, 103, 1);
+            \r\n
+        }
+
+        \r\n\r\n header .header-main-full {
+            \r\n --spy-primary-color: rgba(105, 35, 103, 1);
+            \r\n --spy-primary-color-rgb: 105, 35, 103;
+            \r\n --spy-primary-hover-color: rgba(171, 122, 169, 1);
+            \r\n --spy-primary-hover-color-rgb: 171, 122, 169;
+            \r\n --spy-primary-bg-text-color: rgba(255, 255, 255, 1);
+            \r\n --spy-primary-bg-text-color-rgb: 255, 255, 255;
+            \r\n --spy-highlight-primary-color: rgba(214, 37, 152, 1);
+            /* Cerise - Use for Highlight */
+            \r\n --spy-highlight-primary-color-rgb: 214, 37, 152;
+            /* Cerise - Use for Highlight */
+            \r\n --spy-highlight-primary-hover-color: rgba(233, 77, 178, 1);
+            \r\n --spy-highlight-primary-hover-color-rgb: 233, 77, 178;
+            \r\n --spy-highlight-primary-bg-text-color: rgba(255, 255, 255, 1);
+            /* White - Use for text on dark background */
+            \r\n --spy-highlight-primary-bg-text-color-rgb: 255, 255, 255;
+            /* White - Use for text on dark background */
+            \r\n --spy-highlight-secondary-color: rgba(123, 87, 203, 1);
+            /* Amethyst - Use for Highlight */
+            \r\n --spy-highlight-secondary-color-rgb: 123, 87, 203;
+            /* Amethyst - Use for Highlight */
+            \r\n --spy-highlight-secondary-hover-color: rgba(142, 137, 229, 1);
+            \r\n --spy-highlight-secondary-hover-color-rgb: 142, 137, 229;
+            \r\n --spy-highlight-secondary-bg-text-color: rgba(255, 255, 255, 1);
+            /* White - Use for text on dark background */
+            \r\n --spy-highlight-secondary-bg-text-color-rgb: 255, 255, 255;
+            /* White - Use for text on dark background */
+            \r\n
+        }
+
+        \r\n\r\n header .header-main-full #header-search-option {
+            \r\n color: rgba(89, 89, 89, 1);
+            \r\n background-color: rgba(242, 242, 242, 1);
+            \r\n
+        }
+
+        \r\n\r\n header .header-main-full #header-search-advanced {
+            \r\n color: rgba(255, 255, 255, 1);
+            \r\n background-color: rgba(0, 0, 0, 0);
+            \r\n
+        }
+
+        \r\n\r\n footer div.footer {
+            \r\n --spy-primary-color: rgba(105, 35, 103, 1);
+            \r\n --spy-primary-color-rgb: 105, 35, 103;
+            \r\n --spy-primary-bg-text-color: rgba(255, 255, 255, 1);
+            \r\n --spy-primary-bg-text-color-rgb: 255, 255, 255;
+            \r\n \r\n background-image: none;
+            \r\n \r\n
+        }
+
+        \r\n\r\n .search-result-header .dropdown-menu .dropdown-item:hover {
+            \r\n color: rgba(143, 43, 140, 1);
+            \r\n
+        }
+
+        \r\n\r\n #mylist-floating a {
+            \r\n background-color: rgba(230, 231, 232, 1);
+            \r\n border-color: rgba(230, 231, 232, 1);
+            \r\n color: rgba(143, 43, 140, 1);
+            \r\n box-shadow: inset 0 0 0 0 rgba(143, 43, 140, 1);
+            \r\n
+        }
+
+        \r\n\r\n #mylist-floating a:hover {
+            \r\n background-color: rgba(255, 255, 255, 1);
+            \r\n border-color: rgba(255, 255, 255, 1);
+            \r\n box-shadow: inset 60px 0 0 0 rgba(143, 43, 140, 1);
+            \r\n color: rgba(255, 255, 255, 1);
+            \r\n
+        }
+
+        \r\n\r\n\r\n #mylist-floating .badge {
+            \r\n background-color: rgba(241, 98, 78, 1);
+            \r\n color: rgba(255, 255, 255, 1);
+            \r\n
+        }
+
+        \r\n\r\n .label-required:after {
+            \r\n content: \'*\';
+            \r\n font-weight: 700;
+            \r\n color: rgba(177, 16, 48, 1);
+            \r\n
+        }
+
+        \r\n\r\n .newTitle {
+            \r\n font-size: 1.259rem;
+            \r\n font-weight: 600;
+            \r\n color: rgba(255, 255, 255, 1);
+            \r\n background-color: rgba(241, 98, 78, 1);
+            \r\n
+        }
+
+        \r\n\r\n .prevBorrowed {
+            \r\n font-size: 1.259rem;
+            \r\n font-weight: 600;
+            \r\n color: rgba(255, 255, 255, 1);
+            \r\n background-color: rgba(112, 186, 83, 1);
+            \r\n
+        }
+
+        \r\n\r\n .recfrmt-icon {
+            \r\n font-size: 1.250rem;
+            \r\n background-color: rgba(24, 24, 24, 0.8);
+            \r\n color: rgba(255, 255, 255, 1);
+            \r\n
+        }
+
+        \r\n\r\n
+        /* events */
+        \r\n
+
+        /* session status */
+        \r\n .event-inprogress {
+            \r\n font-weight: 700;
+            \r\n color: rgba(69, 143, 57, 1);
+            \r\n
+        }
+
+        \r\n\r\n .event-cancelled {
+            \r\n font-weight: 700;
+            \r\n color: rgba(238, 0, 47, 1);
+            \r\n
+        }
+
+        \r\n\r\n .event-closed {
+            \r\n font-weight: 700;
+            \r\n color: rgba(238, 0, 47, 1);
+            \r\n
+        }
+
+        \r\n\r\n .event-complete {
+            \r\n font-weight: 700;
+            \r\n color: rgba(238, 0, 47, 1);
+            \r\n
+        }
+
+        \r\n\r\n .event-full {
+            \r\n font-weight: 700;
+            \r\n color: rgba(238, 0, 47, 1);
+            \r\n
+        }
+
+        \r\n\r\n .event-registrationreq {
+            \r\n font-weight: 700;
+            \r\n color: rgba(8, 62, 82, 1);
+            \r\n
+        }
+
+        \r\n\r\n .event-noregistration {
+            \r\n font-weight: 700;
+            \r\n color: rgba(171, 122, 169, 1);
+            \r\n
+        }
+
+        \r\n\r\n .event-venueregistration {
+            \r\n font-weight: 700;
+            \r\n color: rgba(171, 122, 169, 1);
+            \r\n
+        }
+
+        \r\n\r\n .event-fee {
+            \r\n font-weight: 700;
+            \r\n color: rgba(171, 122, 169, 1);
+            \r\n
+        }
+
+        \r\n\r\n .event-free {
+            \r\n font-weight: 700;
+            \r\n color: rgba(69, 143, 57, 1);
+            \r\n
+        }
+
+        \r\n\r\n .event-postponed-brief {
+            \r\n font-weight: 700;
+            \r\n color: rgba(255, 0, 0, 1);
+            \r\n
+        }
+
+        \r\n\r\n .event-postponed-full {
+            \r\n font-weight: 700;
+            \r\n color: rgba(255, 0, 0, 1);
+            \r\n
+        }
+
+        \r\n\r\n
+
+        /* registration status */
+        \r\n .evreg-confirmed {
+            \r\n font-weight: 700;
+            \r\n color: rgba(69, 143, 57, 1);
+            \r\n
+        }
+
+        \r\n\r\n .evreg-pendingpayment {
+            \r\n font-weight: 700;
+            \r\n color: rgba(238, 0, 47, 1);
+            \r\n
+        }
+
+        \r\n\r\n .evreg-onwaitlist {
+            \r\n font-weight: 700;
+            \r\n color: rgba(171, 122, 169, 1);
+            \r\n
+        }
+
+        \r\n\r\n .evreg-cancelled {
+            \r\n font-weight: 700;
+            \r\n color: rgba(238, 0, 47, 1);
+            \r\n
+        }
+
+        \r\n\r\n .evreg-eventcancelled {
+            \r\n font-weight: 700;
+            \r\n color: rgba(238, 0, 47, 1);
+            \r\n
+        }
+
+        \r\n\r\n .evreg-eventcomplete {
+            \r\n font-weight: 600;
+            \r\n color: rgba(88, 89, 91, 1);
+            \r\n
+        }
+
+        \r\n\r\n
+
+        /* Wordcloud */
+        \r\n div.wordCloud-container a {
+            \r\n --color: rgba(105, 35, 103, 1);
+            \r\n
+        }
+
+        \r\n\r\n div.wordCloud-container span:nth-child(2n+1) a {
+            \r\n --color: rgba(105, 35, 103, 1);
+            \r\n
+        }
+
+        \r\n\r\n div.wordCloud-container span:nth-child(3n+1) a {
+            \r\n --color: rgba(171, 122, 169, 1);
+            \r\n
+        }
+
+        \r\n\r\n div.wordCloud-container span:nth-child(4n+1) a {
+            \r\n --color: rgba(38, 38, 38, 1);
+            \r\n
+        }
+
+        \r\n\r\n
+
+        /* Bookings */
+        \r\n svg.bkg-selected path {
+            \r\n stroke: rgba(6, 91, 80, 1);
+            \r\n fill: rgba(222, 247, 235, 1);
+            \r\n
+        }
+
+        \r\n\r\n .btn-check:checked+.btn-outline-booking {
+            \r\n color: rgba(6, 91, 80, 1);
+            \r\n background-color: rgba(222, 247, 235, 1)\r\n border-color: rgba(6, 91, 80, 1);
+            \r\n
+        }
+
+        \r\n\r\n svg.bkg-unavailable path {
+            \r\n stroke: rgba(238, 0, 47, 1);
+            \r\n fill: rgba(229, 229, 229, 1);
+            \r\n
+        }
+
+        \r\n\r\n .btn-check:disabled+.btn-outline-booking,
+        \r\n .btn-outline-booking:disabled,
+        \r\n .btn-outline-booking.btn-blocked-booking {
+            \r\n color: rgba(238, 0, 47, 1);
+            \r\n background-color: rgba(229, 229, 229, 1)\r\n border-color: rgba(238, 0, 47, 1);
+            \r\n
+        }
+
+        \r\n\r\n svg.bkg-mybooking path {
+            \r\n stroke: rgba(105, 35, 103, 1);
+            \r\n fill: rgba(229, 229, 229, 1);
+            \r\n
+        }
+
+        \r\n\r\n .btn-check:disabled+.btn-outline-booking.booking-mybooking,
+        \r\n .btn-outline-booking.booking-mybooking:disabled,
+        \r\n .btn-outline-booking.btn-blocked-booking.booking-mybooking {
+            \r\n color: rgba(105, 35, 103, 1);
+            \r\n background-color: rgba(229, 229, 229, 1)\r\n border-color: rgba(105, 35, 103, 1);
+            \r\n
+        }
+
+        \r\n\r\n
+
+        /* default image colours - based on length of title */
+        \r\n .noimgsc {
+            \r\n background-color: rgba(0, 0, 0, 0.8);
+            \r\n
+        }
+
+        \r\n\r\n .noimgsc .bc1 {
+            \r\n background-color: rgba(171, 5, 5, 1);
+            \r\n color: rgba(255, 255, 255, 1);
+            \r\n
+        }
+
+        \r\n\r\n .noimgsc .bc2 {
+            \r\n background-color: rgba(105, 25, 103, 1);
+            \r\n color: rgba(255, 255, 255, 1);
+            \r\n
+        }
+
+        \r\n\r\n .noimgsc .bc3 {
+            \r\n background-color: rgba(220, 80, 33, 1);
+            \r\n color: rgba(255, 255, 255, 1);
+            \r\n
+        }
+
+        \r\n\r\n .noimgsc .bc4 {
+            \r\n background-color: rgba(77, 148, 49, 1);
+            \r\n color: rgba(255, 255, 255, 1);
+            \r\n
+        }
+
+        \r\n\r\n .noimgsc .bc5 {
+            \r\n background-color: rgba(251, 211, 65, 1);
+            \r\n color: rgba(0, 0, 0, 0.8);
+            \r\n
+        }
+
+        \r\n\r\n .noimgsc .bc6 {
+            \r\n background-color: rgba(0, 152, 170, 1);
+            \r\n color: rgba(255, 255, 255, 1);
+            \r\n
+        }
+
+        \r\n\r\n .noimgsc .bc7 {
+            \r\n background-color: rgba(43, 77, 146, 1);
+            \r\n color: rgba(255, 255, 255, 1);
+            \r\n
+        }
+
+        \r\n\r\n .noimgsc .bc8 {
+            \r\n background-color: rgba(0, 152, 170, 1);
+            \r\n color: rgba(255, 255, 255, 1);
+            \r\n
+        }
+
+        \r\n\r\n .noimgsc .bc9 {
+            \r\n background-color: rgba(251, 211, 65, 1);
+            \r\n color: rgba(0, 0, 0, 0.8);
+            \r\n
+        }
+
+        \r\n\r\n .noimgsc .bc10 {
+            \r\n background-color: rgba(220, 80, 33, 1);
+            \r\n color: rgba(255, 255, 255, 1);
+            \r\n\t\t
+        }
+
+        \r\n\r\n\t\t
+
+        /* Bootstrap */
+        \r\n\t\t.list-group {
+            \r\n\t\t--bs-list-group-color: rgba(38, 38, 38, 1);
+            \r\n\t\t--bs-list-group-bg: rgba(255, 255, 255, 1);
+            \r\n\t\t--bs-list-group-action-hover-bg: rgba(230, 231, 232, 1);
+            \r\n\t\t
+        }
+
+        \r\n\r\n\t\t.card {
+            \r\n\t\t--bs-card-bg: rgba(255, 255, 255, 1);
+            \r\n\t\t
+        }
+
+        \r\n\r\n\t\t.modal-content {
+            \r\n\t\t--bs-modal-bg: rgba(255, 255, 255, 1);
+            \r\n\t\t
+        }
+
+        \r\n\r\n\t\t.form-select,
+        .form-control {
+            \r\n\t\tcolor: rgba(38, 38, 38, 1);
+            \r\n\t\t
+        }
+
+        \r\n\r\n\t\t
+
+        /* Kendo */
+        \r\n\t\t.k-list,
+        .k-popup {
+            \r\n\t\tcolor: rgba(38, 38, 38, 1);
+            \r\n\t\t
+        }
+
+        \r\n\r\n\t\t.k-list-item.k-hover {
+            \r\n\t\tbackground-color: rgba(230, 231, 232, 1);
+            \r\n\t\t
+        }
+
+        \r\n\r\n
+    </style>
+    <style type="text/css">
+        #titlesearch {
+            \r\ndisplay: block;
+            \r\nmargin-bottom: 0.5rem;
+            \r\nmargin-right: 0.3rem;
+            \r\nmargin-left: 0.3rem;
+            \r\ncolor: #fff;
+            \r\ntext-decoration: none;
+            \r\nfont-weight: 400;
+            \r\n
+        }
+
+        \r\n#authorsearch {
+            \r\ndisplay: block;
+            \r\nmargin-bottom: 0.5rem;
+            \r\nmargin-right: 0.3rem;
+            \r\nmargin-left: 0.3rem;
+            \r\ncolor: #fff;
+            \r\ntext-decoration: none;
+            \r\nfont-weight: 400;
+            \r\n
+        }
+
+        \r\n#subjectsearch {
+            \r\ndisplay: block;
+            \r\nmargin-bottom: 0.5rem;
+            \r\nmargin-right: 0.3rem;
+            \r\nmargin-left: 0.3rem;
+            \r\ncolor: #fff;
+            \r\ntext-decoration: none;
+            \r\nfont-weight: 400;
+            \r\n
+        }
+
+        \r\n
+
+        /*raihan added*/
+        \r\nbutton#navbarLoginMenuLink1 {
+            \r\ncolor: #cfb1d1;
+            \r\n
+        }
+    </style>
+</head>
+
+<body data-instcode="APLS" data-subsite="" data-autocomplete="1" data-showhomealways="1">
+    <div id="skiptocontent"><a href="#mainContent" class="visually-hidden-focusable" accesskey="9">Skip to main
+            content</a></div>
+    <div id="hidden-dialogs">
+        <div class="modal fade" id="confirmDlg" tabindex="-1" role="dialog" aria-labelledby="confirmDlgLabel"
+            aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title" id="confirmDlgLabel">Confirm Action</h4><button type="button"
+                            class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p><span id="confirmMessage">Confirmation message</span></p>
+                    </div>
+                    <div class="modal-footer"><button type="button" id="confirmTarget" class="btn btn-primary"
+                            onclick="return closeConfirmDlg();">Confirm</button><button type="button"
+                            class="btn btn-secondary" data-bs-dismiss="modal">Close</button></div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="alertDlg" tabindex="-1" role="dialog" aria-labelledby="alertDlgLabel"
+            aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title" id="alertDlgLabel"><span
+                                class="fa-duotone fa-triangle-exclamation me-2"></span>Alert</h4><button type="button"
+                            class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p><span id="alertMessage">Alert message</span></p>
+                    </div>
+                    <div class="modal-footer"><button type="button" class="btn btn-secondary"
+                            data-bs-dismiss="modal">Close</button></div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="holdingsDlg" tabindex="-1" role="dialog" aria-labelledby="holdingsDlgLabel"
+            aria-hidden="true">
+            <div class="modal-dialog modal-lg" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title" id="holdingsDlgLabel">Availability<span id="tabHoldingsLoading"
+                                class="ms-2"><span class="fa-solid fa-spinner fa-pulse"></span><span
+                                    class="visually-hidden">Loading...</span></span></h4><button type="button"
+                            class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div id="tabHoldingsLoaded"><span></span></div>
+                    </div>
+                    <div class="modal-footer"><button type="button" id="holdingsDlg-plcrsv" class="btn btn-primary"
+                            style="display: none;">Place reservation</button><button type="button"
+                            class="btn btn-secondary" data-bs-dismiss="modal">Close</button></div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="recFmtDlg" tabindex="-1" role="dialog" aria-labelledby="recFmtDlgLabel"
+            aria-hidden="true">
+            <div class="modal-dialog modal-lg" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title" id="recFmtDlgLabel"><span id="recFmtTitle">Details</span><span
+                                id="tabRecFmtLoading" class="ms-2"><span
+                                    class="fa-solid fa-spinner fa-pulse"></span><span
+                                    class="visually-hidden">Loading...</span></span></h4><button type="button"
+                            class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div id="tabRecFmtLoaded"><span></span></div>
+                    </div>
+                    <div class="modal-footer"><button type="button" id="recFmtDlg-plcrsv" class="btn btn-primary"
+                            style="display: none;">Place reservation</button><button type="button"
+                            class="btn btn-secondary" data-bs-dismiss="modal">Close</button></div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="newSVLDlg" tabindex="-1" role="dialog" aria-labelledby="newSVLDlgLabel"
+            aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <form id="newSVLForm" name="newSVLForm" method="post" action="#" novalidate="novalidate"
+                        data-hideonsubmit="true">
+                        <div class="modal-header">
+                            <h4 class="modal-title" id="newSVLDlgLabel">Add new saved list</h4><button type="button"
+                                class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="form-group"><label for="SVLNAME" class="label-required">New saved list
+                                    description</label><input type="text" name="SVLNAME" id="SVLNAME"
+                                    class="form-control" pattern="^[\\w ]*$" required="required"
+                                    aria-describedby="helpSVLNAME" aria-labelledby="valSVLNAMEmsg" />
+                                <div class="invalid-feedback" aria-live="polite" id="valSVLNAMEmsg">Please enter your
+                                    saved list description in the required format.</div><small
+                                    class="form-text text-muted" id="helpSVLNAME">Please enter a description for your
+                                    new saved list. Your saved list description may contain only letters, numbers,
+                                    spaces and underscores.</small>
+                            </div>
+                        </div>
+                        <div class="modal-footer"><button type="submit" class="btn btn-primary">Add</button><button
+                                type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="iFrameDlg" tabindex="-1" role="dialog" aria-labelledby="iFrameDlgLabel"
+            aria-hidden="true">
+            <div class="modal-dialog modal-lg" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title" id="iFrameDlgLabel">External display</h4><button type="button"
+                            class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="ratio ratio-4x3"><iframe frameborder="0"></iframe></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="eventsDlg" tabindex="-1" role="dialog" aria-labelledby="eventsDlgLabel"
+            aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable" role="document">
+                <div class="modal-content">
+                    <div class="modal-body"><button type="button" class="btn-close" data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+                        <div id="tabEventsLoading" class="text-center mt-4"><span><span
+                                    class="fa-solid fa-spinner fa-pulse fa-5x"></span><span
+                                    class="visually-hidden">Loading...</span></span></div>
+                        <div id="tabEventsLoaded"><span></span></div>
+                    </div>
+                    <div class="modal-footer"><button type="button" id="eventsDlg-register"
+                            class="btn btn-primary w-100" style="display: none;">Register for event</button></div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="shareDlg" tabindex="-1" role="dialog" aria-labelledby="shareDlgLabel"
+            aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-sm" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title">Share</h4><button type="button" class="btn-close"
+                            data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div id="tabShare" class="text-center"><span></span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <header>
+        <div class="header-background-image">
+            <div class="container-fluid header-navbar-full">
+                <div class="container-fluid header-navbar">
+                    <nav class="navbar navbar-expand-lg navbar-light px-3 py-0">
+                        <div class="container-fluid px-0">
+                            <div class="col col-md-auto"><a
+                                    href="https://librariesact.spydus.com/cgi-bin/spydus.exe/MSGTRN/OPAC/HOME"
+                                    class="navbar-brand d-flex align-items-center"><img
+                                        src="/api/maintenance/1.0/imagebrowser/image?blobName=fa98bee2-705a-4369-8a9b-f2256898c475.png"
+                                        alt="Libraries ACT" /></a></div>
+                            <div class="col-auto"><button type="button" id="header-search-submit-nav"
+                                    class="navbar-toggler collapsed d-md-none px-2 ms-auto me-2"
+                                    data-bs-toggle="collapse" href="#header-search-container" role="button"
+                                    aria-expanded="false" aria-controls="header-search-container"
+                                    aria-label="Show search bar" title="Show search bar" /><button
+                                    class="navbar-toggler" type="button" data-bs-toggle="offcanvas"
+                                    data-bs-target="#header-navbar" aria-controls="header-navbar" aria-expanded="false"
+                                    aria-label="Toggle navigation" title="Toggle navigation"><span
+                                        class="fa-regular fa-bars fa-lg"></span></button></div>
+                            <div class="offcanvas offcanvas-end" tabindex="-1" id="header-navbar"
+                                aria-labelledby="header-navbar-Label">
+                                <div class="offcanvas-header justify-content-end py-1"><span
+                                        class="offcanvas-title visually-hidden"
+                                        id="header-navbar-Label">Menu</span><button type="button"
+                                        class="fa-solid fa-xmark fa-2xl" data-bs-dismiss="offcanvas"
+                                        aria-label="Close"></button></div>
+                                <div class="offcanvas-body d-flex flex-column flex-lg-row justify-content-between pt-0">
+                                    <ul class="navbar-nav mt-2 mt-lg-0 align-items-center align-items-lg-normal">
+                                        <li class="nav-item nav-home-link"><a class="nav-link"
+                                                href="/cgi-bin/spydus.exe/MSGTRN/OPAC/HOME"><span
+                                                    class="fa-solid fa-house"></span><span
+                                                    class="visually-hidden">Home</span></a></li>
+                                        <li class="nav-item"><a class="nav-link"
+                                                href="https://www.library.act.gov.au/find-us" target="_blank">Hours
+                                                &amp; Locations</a></li>
+                                        <li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#"
+                                                id="dropdown02" data-bs-toggle="dropdown" aria-haspopup="true"
+                                                aria-expanded="false">Services</a>
+                                            <div class="dropdown-menu" aria-labelledby="dropdown02"><a
+                                                    class="dropdown-item"
+                                                    href="https://www.library.act.gov.au/services/aboriginal-and-torres-strait-islander-resources"
+                                                    target="_blank">Aboriginal and Torres Strait Islander
+                                                    Resources</a><a class="dropdown-item"
+                                                    href="https://www.library.act.gov.au/services/book-clubs"
+                                                    target="_blank">Book Clubs</a><a class="dropdown-item"
+                                                    href="https://www.library.act.gov.au/services/community-room-hire"
+                                                    target="_blank">Community Room Hire</a><a class="dropdown-item"
+                                                    href="https://www.library.act.gov.au/services/family-literacy"
+                                                    target="_blank">Early Literacy</a><a class="dropdown-item"
+                                                    href="https://www.library.act.gov.au/services/home-library-service"
+                                                    target="_blank">Home Library Service</a><a class="dropdown-item"
+                                                    href="https://www.library.act.gov.au/services/hot-picks-and-kids-hot-picks"
+                                                    target="_blank">Hot Picks &amp; Kids\' Hot Picks</a><a
+                                                    class="dropdown-item"
+                                                    href="https://www.library.act.gov.au/services/in-your-language"
+                                                    target="_blank">In your language</a><a class="dropdown-item"
+                                                    href="https://www.library.act.gov.au/services/is-your-child-a-library-member"
+                                                    target="_blank">Is your child a library member?</a><a
+                                                    class="dropdown-item"
+                                                    href="https://librariesact.spydus.com/cgi-bin/spydus.exe/MSGTRNGEN/OPAC/JP">Justice
+                                                    of the Peace</a><a class="dropdown-item"
+                                                    href="https://www.library.act.gov.au/services/mystery-box-delivery-service"
+                                                    target="_blank">Mystery Box Delivery Service</a><a
+                                                    class="dropdown-item"
+                                                    href="https://www.library.act.gov.au/services/display-and-distribution-of-community-information"
+                                                    target="_blank">Display &amp; Distribution of Community
+                                                    Information</a></div>
+                                        </li>
+                                        <li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#"
+                                                id="dropdown03" data-bs-toggle="dropdown" aria-haspopup="true"
+                                                aria-expanded="false">eLibrary</a>
+                                            <div class="dropdown-menu" aria-labelledby="dropdown03"><a
+                                                    class="dropdown-item"
+                                                    href="https://librariesact.spydus.com/cgi-bin/spydus.exe/MSGTRN/OPAC/ERESOURCES?HOMEPRMS=EVPARAMS">eBooks
+                                                    and eAudio</a><a class="dropdown-item"
+                                                    href="/cgi-bin/spydus.exe/MSGTRNGEN/OPAC/EREADING">eReading</a><a
+                                                    class="dropdown-item"
+                                                    href="/cgi-bin/spydus.exe/MSGTRNGEN/OPAC/CHILDRENELIBRARY">Children
+                                                    eLibrary</a><a class="dropdown-item"
+                                                    href="/cgi-bin/spydus.exe/MSGTRNGEN/OPAC/FILMANDMUSIC">Film and
+                                                    Music</a><a class="dropdown-item"
+                                                    href="/cgi-bin/spydus.exe/MSGTRNGEN/OPAC/FAMILYHISTORY">Family
+                                                    History</a><a class="dropdown-item"
+                                                    href="/cgi-bin/spydus.exe/MSGTRNGEN/OPAC/ONLINELEARNING">Online
+                                                    Learning</a><a class="dropdown-item"
+                                                    href="/cgi-bin/spydus.exe/MSGTRNGEN/OPAC/REFERENCE">Reference</a><a
+                                                    class="dropdown-item"
+                                                    href="/cgi-bin/spydus.exe/MSGTRNGEN/OPAC/DIGITALRESOURCEPARAMS">All
+                                                    Digital Resources</a></div>
+                                        </li>
+                                        <li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#"
+                                                id="dropdown04" data-bs-toggle="dropdown" aria-haspopup="true"
+                                                aria-expanded="false">What\'s On</a>
+                                            <div class="dropdown-menu" aria-labelledby="dropdown04"><a
+                                                    class="dropdown-item"
+                                                    href="/cgi-bin/spydus.exe/MSGTRN/OPAC/EVENTS?HOMEPRMS=EVSESPARAMS">Featured</a><a
+                                                    class="dropdown-item"
+                                                    href="/cgi-bin/spydus.exe/MSGTRN/OPAC/EVENTCALENDAR">Calendar</a>
+                                            </div>
+                                        </li>
+                                        <li class="nav-item"><a class="nav-link"
+                                                href="https://www.library.act.gov.au/find/history" target="_blank">ACT
+                                                Heritage Library</a></li>
+                                        <li class="nav-item"><a class="nav-link"
+                                                href="https://www.library.act.gov.au/contact-us" target="_blank">Contact
+                                                Us</a></li>
+                                    </ul>
+                                    <ul
+                                        class="navbar-nav align-items-center align-items-lg-normal d-flex flex-row justify-content-center justify-content-lg-end d-none d-md-flex">
+                                        <li class="nav-item"><a class="nav-link join me-3"
+                                                href="/cgi-bin/spydus.exe/MSGTRN/OPAC/JOINSEL">Join</a></li>
+                                        <li class="nav-item dropup dropdown-lg"><button
+                                                class="btn btn-outline-primary btn-login dropdown-toggle"
+                                                id="navbarLoginMenuLink1" data-bs-toggle="dropdown"
+                                                data-bs-auto-close="outside" aria-haspopup="true"
+                                                aria-expanded="false">Log in</button>
+                                            <div class="dropdown-menu dropdown-menu-end navbar-login"
+                                                aria-labelledby="navbarLoginMenuLink1">
+                                                <form id="frmLogin" method="post"
+                                                    action="/cgi-bin/spydus.exe/PGM/OPAC/CCOPT/LB/2"
+                                                    novalidate="novalidate">
+                                                    <div class="alert alert-warning" role="alert">To protect your
+                                                        privacy please make sure you logout when you have finished with
+                                                        your session.</div>
+                                                    <fieldset>
+                                                        <legend class="visually-hidden">Log in using Your library
+                                                            account</legend>
+                                                        <div class="form-group form-floating"><input type="text"
+                                                                class="form-control" id="user_name" name="BRWLID"
+                                                                required="required" aria-describedby="helpLoginID"
+                                                                autocomplete="username"
+                                                                aria-labelledby="valuser_namemsg"
+                                                                placeholder="Borrower Id"></input><label
+                                                                for="user_name">Username or membership number</label>
+                                                            <div class="invalid-feedback" aria-live="polite"
+                                                                id="valuser_namemsg">Please enter your username or
+                                                                membership number</div><small id="helpLoginID"
+                                                                class="form-text text-muted">Your membership number is
+                                                                printed on your library card.</small>
+                                                        </div>
+                                                        <div class="form-group form-floating"><input type="password"
+                                                                class="form-control" id="user_password" name="BRWLPWD"
+                                                                required="required" aria-describedby="helpLoginPassword"
+                                                                autocomplete="current-password"
+                                                                aria-labelledby="valuser_passwordmsg"
+                                                                placeholder="Password"></input><label
+                                                                for="user_password">Passphrase</label>
+                                                            <div class="invalid-feedback" aria-live="polite"
+                                                                id="valuser_passwordmsg">Please enter your passphrase.
+                                                            </div><small id="helpLoginPassword"
+                                                                class="form-text text-muted">Your passphrase must be at
+                                                                least 14 characters long and contain only letters and
+                                                                numbers.</small>
+                                                            <div class="login-forgot text-end pb-2"><a
+                                                                    href="/cgi-bin/spydus.exe/PGM/OPAC/CCOPT/RPWD/1"
+                                                                    rel="nofollow">Forgot your passphrase?</a></div>
+                                                        </div>
+                                                    </fieldset>
+                                                    <div class="d-grid"><button type="submit"
+                                                            class="btn btn-primary btn-block my-3 btn-submit g-recaptcha-btn">Log
+                                                            in</button></div>
+                                                    <div class="navbar-login-footer">
+                                                        <div class="login-register"><span>Not a member? </span><a
+                                                                href="/cgi-bin/spydus.exe/MSGTRN/OPAC/JOINSEL">Register
+                                                                now</a></div>
+                                                    </div>
+                                                    <fieldset hidden="true" class="form-hidden-fields">
+                                                        <legend class="visually-hidden">Hidden form elements</legend>
+                                                        <input type="hidden" name="RDT"
+                                                            value="/cgi-bin/spydus.exe/PGM/OPAC/CCOPT/LB/1?ISGLB=0" />
+                                                    </fieldset>
+                                                </form>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </nav>
+                </div>
+            </div>
+            <div class="collapse d-md-block" id="header-search-container">
+                <div class="container-fluid header-main-full">
+                    <div class="container-fluid header-main" id="header-main">
+                        <div class="row">
+                            <div class="col">
+                                <form id="header-search" method="get" action="/cgi-bin/spydus.exe/ENQ/OPAC/BIBENQ">
+                                    <fieldset>
+                                        <legend class="visually-hidden">Header quickfind search</legend>
+                                        <div class="row justify-content-end">
+                                            <div class="col-12 col-md pe-md-0 pb-1 pb-md-0"><label
+                                                    for="header-search-entry" class="visually-hidden">Search
+                                                    Terms</label><input type="text" name="ENTRY"
+                                                    id="header-search-entry" class="form-control" maxlength="200"
+                                                    value="" placeholder="Enter search term here" /></div>
+                                            <div class="col col-md-auto ps-md-0"><select class="form-select"
+                                                    id="header-search-option" title="Search type"
+                                                    onchange="headerSearchOptionChange(event)"
+                                                    aria-label="Search options">
+                                                    <optgroup label="Search Everything" data-advpage="ALLWRK">
+                                                        <option data-tpc="OPAC/ALLWRKENQ" data-sorts="SQL_REL_GENWRK">
+                                                            Search Everything</option>
+                                                    </optgroup>
+                                                    <optgroup label="ACT Heritage Library" data-advpage="ALL">
+                                                        <option data-tpc="OPAC/ALLENQ" data-sorts="SQL_REL_GEN"
+                                                            data-cf="" data-qry="(BIBLOC: 25366) / (ARCSTS: F)"
+                                                            data-qrytext="ACT Heritage Library">ACT Heritage Library
+                                                        </option>
+                                                        <option data-tpc="OPAC/ALLENQ" data-sorts="SQL_REL_GEN"
+                                                            data-cf="" data-qry="ARCTYP: IMG + ARCSTS: F"
+                                                            data-qrytext="Images">Images</option>
+                                                        <option data-tpc="OPAC/ALLENQ" data-sorts="SQL_REL_GEN"
+                                                            data-cf="GEN"
+                                                            data-qry="ARCTI: (ORAL + HISTORY) + (FORMAT: ARC)"
+                                                            data-qrytext="Oral Histories">Oral Histories</option>
+                                                    </optgroup>
+                                                    <optgroup label="Search the Catalogue" data-advpage="COMB_WRK">
+                                                        <option data-tpc="OPAC/BIBWRKENQ" data-sorts="SQL_REL_WRK"
+                                                            data-cf="" data-qry="" data-qrytext="Full catalogue">Full
+                                                            catalogue</option>
+                                                    </optgroup>
+                                                    <optgroup label="Search the Catalogue (Classic View)"
+                                                        data-advpage="COMB">
+                                                        <option data-tpc="OPAC/BIBENQ" data-sorts="SQL_REL_BIB"
+                                                            data-cf="" data-qry="FORMAT: BIB - BIBCOL: 25659"
+                                                            data-qrytext="Full catalogue">Full catalogue</option>
+                                                        <option data-tpc="OPAC/BIBENQ" data-sorts="SQL_REL_BIB"
+                                                            data-cf="" data-qry=" BIBCOL: 25644"
+                                                            data-qrytext="Adult fiction">Adult fiction</option>
+                                                        <option data-tpc="OPAC/BIBENQ" data-sorts="SQL_REL_BIB"
+                                                            data-cf="" data-qry="BIBCOL: 25630"
+                                                            data-qrytext="Adult non fiction">Adult non fiction</option>
+                                                        <option data-tpc="OPAC/BIBENQ" data-sorts="SQL_REL_BIB"
+                                                            data-cf="" data-qry="(BIBCOL: (26326 / 26862))"
+                                                            data-qrytext="Audiobooks">Audiobooks</option>
+                                                        <option data-tpc="OPAC/BIBENQ" data-sorts="SQL_REL_BIB"
+                                                            data-cf="" data-qry="BIBMTYP: EAB"
+                                                            data-qrytext="eAudiobooks">eAudiobooks</option>
+                                                        <option data-tpc="OPAC/BIBENQ" data-sorts="SQL_REL_BIB"
+                                                            data-cf=""
+                                                            data-qry="BIBITM&gt; (DYN: XDA + ITMXDATYP: B + FILTER: 1)"
+                                                            data-qrytext="eBooks">eBooks</option>
+                                                        <option data-tpc="OPAC/BIBENQ" data-sorts="SQL_REL_BIB"
+                                                            data-cf=""
+                                                            data-qry="BIBITM&gt; (DYN: XDA + ITMXDATYP: C + FILTER: 1)"
+                                                            data-qrytext="eComics">eComics</option>
+                                                        <option data-tpc="OPAC/BIBENQ" data-sorts="SQL_REL_BIB"
+                                                            data-cf=""
+                                                            data-qry="BIBITM&gt; (DYN: XDA + ITMXDATYP: S + FILTER: 1)"
+                                                            data-qrytext="eMagazines">eMagazines</option>
+                                                        <option data-tpc="OPAC/BIBENQ" data-sorts="SQL_REL_BIB"
+                                                            data-cf="" data-qry="(BIBCOL: (25732 / 25733 / 25725))"
+                                                            data-qrytext="Junior fiction">Junior fiction</option>
+                                                        <option data-tpc="OPAC/BIBENQ" data-sorts="SQL_REL_BIB"
+                                                            data-cf="" data-qry="(BIBCOL: (25757 / 25655))"
+                                                            data-qrytext="Large print">Large print</option>
+                                                        <option data-tpc="OPAC/BIBENQ" data-sorts="SQL_REL_BIB"
+                                                            data-cf="" data-qry="(BIBCOL: (25738 / 25649))"
+                                                            data-qrytext="Magazines">Magazines</option>
+                                                        <option data-tpc="OPAC/BIBENQ" data-sorts="SQL_REL_BIB"
+                                                            data-cf="" data-qry=" BIBCOL: 25633"
+                                                            data-qrytext="Music CDs">Music CDs</option>
+                                                        <option data-tpc="OPAC/BIBENQ" data-sorts="SQL_REL_BIB"
+                                                            data-cf="" data-qry="BIBCOL: 25637" data-qrytext="DVDs">DVDs
+                                                        </option>
+                                                    </optgroup>
+                                                    <optgroup label="Archives" data-advpage="ARC">
+                                                        <option data-tpc="OPAC/ARCENQ" data-sorts="SQL_REL_ARC"
+                                                            data-cf="GEN" data-qry="ARCSTS: F"
+                                                            data-qrytext="ACT Heritage Library">ACT Heritage Library
+                                                        </option>
+                                                        <option data-tpc="OPAC/ARCENQ" data-sorts="SQL_REL_ARC"
+                                                            data-cf="GEN" data-qry="ARCTYP: IMG + ARCSTS: F"
+                                                            data-qrytext="Images">Images</option>
+                                                        <option data-tpc="OPAC/ARCENQ" data-sorts="SQL_REL_ARC"
+                                                            data-cf="GEN"
+                                                            data-qry="ARCTI: (ORAL + HISTORY) + (FORMAT: ARC)"
+                                                            data-qrytext="Oral Histories">Oral Histories</option>
+                                                    </optgroup>
+                                                    <optgroup label="Events" data-advpage="EVSES">
+                                                        <option data-tpc="OPAC/EVSESENQ" data-sorts="ESD.SDTE]ESD.STIM"
+                                                            data-cf="GEN"
+                                                            data-qry=" EVSSTATUS: A + EVSSDTE: &quot;&gt;= TODAY&quot;"
+                                                            data-qrytext="All Events">All Events</option>
+                                                    </optgroup>
+                                                    <optgroup label="External searches">
+                                                        <option
+                                                            data-url="http://www.memorial.act.gov.au/search/?Keywords=">
+                                                            ACT Memorial</option>
+                                                        <option data-url="http://www.trove.nla.gov.au/search?keyword=">
+                                                            Trove</option>
+                                                    </optgroup>
+                                                </select></div>
+                                            <div class="col-auto ps-0"><button type="submit" id="header-search-submit"
+                                                    class="btn btn-primary px-2" aria-label="Search"
+                                                    title="Search"><span
+                                                        class="fa-regular fa-magnifying-glass fa-xl"></span></button>
+                                            </div>
+                                        </div>
+                                    </fieldset>
+                                    <fieldset hidden="true">
+                                        <legend class="visually-hidden">Hidden form elements</legend><input
+                                            type="hidden" name="ENTRY_NAME" value="BS" /><input type="hidden"
+                                            name="ENTRY_TYPE" value="K" /><input type="hidden" name="SORTS"
+                                            value="SQL_REL_BIB" /><input type="hidden" name="GQ" value="" /><input
+                                            type="hidden" name="CF" value="" disabled="disabled" /><input type="hidden"
+                                            name="NRECS" value="20" /><input type="hidden" name="QRY" value="" /><input
+                                            type="hidden" name="QRYTEXT" value="" /><input type="hidden" name="_SPQ"
+                                            value="2" />
+                                    </fieldset>
+                                </form>
+                                <div class="d-flex justify-content-end pt-2"><a
+                                        href="/cgi-bin/spydus.exe/MSGTRN/OPAC/ALL" id="header-search-advanced"
+                                        data-defadvpage="ALL">Advanced search</a></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main>
+        <div id="breadcrumbs" class="container-fluid">
+            <div class="container body-main">
+                <div class="row">
+                    <div class="col col-md-9">
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb">
+                                <li class="breadcrumb-item"><a href="/cgi-bin/spydus.exe/MSGTRN/OPAC/HOME"><span
+                                            class="fa-solid fa-house"></span><span
+                                            class="visually-hidden">Home</span></a></li>
+                                <li class="breadcrumb-item active" aria-current="page"><span>Login</span></li>
+                            </ol>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container-fluid">
+            <div class="container main-container">
+                <div id="mainContent">
+                    <h1 class="main-content-header">Login unsuccessful</h1>
+                    <div class="alert alert-danger" role="alert">
+                        <p>Sorry, your login attempt was unsuccessful. Please double-check your library card
+                            number/username and passphrase, then try again.</p>
+                        <p>If you\'ve forgotten your passphrase you can reset it using the link below.</p>
+                        <p><a href="/cgi-bin/spydus.exe/PGM/OPAC/CCOPT/RPWD/1" rel="nofollow">Forgot your
+                                passphrase?</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer>
+        <div class="container-fluid footer pe-0">
+            <div class="container-fluid">
+                <h2 class="visually-hidden">Footer</h2>
+                <div class="row pt-5 pb-3 py-sm-5">
+                    <div class="col-12 col-sm pb-3 pb-sm-0">
+                        <h3><button class="d-inline-block d-sm-none px-0" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#footerMenu1" aria-expanded="false" aria-controls="footerMenu1"><span
+                                    class="fa-solid fa-plus fa-fw pe-2"></span><span>Important
+                                    information</span></button><span class="d-none d-sm-inline-block">Important
+                                information</span></h3>
+                        <ul class="list-unstyled collapse d-sm-block" id="footerMenu1">
+                            <li class="py-2 py-sm-0"><span
+                                    class="fa-solid fa-period fa-fw pe-3 invisible d-sm-none"></span><a
+                                    href="https://www.library.act.gov.au/__data/assets/pdf_file/0005/1992038/Libraries-ACT-Privacy-Statement-2019-1.pdf"
+                                    target="_blank">Privacy statement</a></li>
+                            <li class="py-2 py-sm-0"><span
+                                    class="fa-solid fa-period fa-fw pe-3 invisible d-sm-none"></span><a
+                                    href="https://www.library.act.gov.au/__data/assets/pdf_file/0020/1438031/Membership-and-Loans-Policy-2019.pdf"
+                                    target="_blank">Conditions of membership</a></li>
+                            <li class="py-2 py-sm-0"><span
+                                    class="fa-solid fa-period fa-fw pe-3 invisible d-sm-none"></span><a
+                                    href="https://www.cityservices.act.gov.au/about-us/fees_and_charges#LibrariesACTAdministrativeFee"
+                                    target="_blank">Fees and Charges</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-12 col-sm pb-3 pb-sm-0">
+                        <h3><button class="d-inline-block d-sm-none px-0" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#footerMenu2" aria-expanded="false" aria-controls="footerMenu2"><span
+                                    class="fa-solid fa-plus fa-fw pe-2"></span><span>Useful links</span></button><span
+                                class="d-none d-sm-inline-block">Useful links</span></h3>
+                        <ul class="list-unstyled collapse d-sm-block" id="footerMenu2">
+                            <li class="py-2 py-sm-0"><span
+                                    class="fa-solid fa-period fa-fw pe-3 invisible d-sm-none"></span><a
+                                    href="https://www.library.act.gov.au" target="_blank">Libraries ACT corporate
+                                    website</a></li>
+                            <li class="py-2 py-sm-0"><span
+                                    class="fa-solid fa-period fa-fw pe-3 invisible d-sm-none"></span><a
+                                    href="https://trove.nla.gov.au/" target="_blank">Trove - National Library of
+                                    Australia</a></li>
+                            <li class="py-2 py-sm-0"><span
+                                    class="fa-solid fa-period fa-fw pe-3 invisible d-sm-none"></span><a
+                                    href="/cgi-bin/spydus.exe/MSGTRNGEN/OPAC/FAQ">FAQ</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-12 col-sm pb-3 pb-sm-0">
+                        <h3><button class="d-inline-block d-sm-none px-0" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#footerMenu3" aria-expanded="false" aria-controls="footerMenu3"><span
+                                    class="fa-solid fa-plus fa-fw pe-2"></span><span>Keep in touch</span></button><span
+                                class="d-none d-sm-inline-block">Keep in touch</span></h3>
+                        <ul class="list-unstyled collapse d-sm-block" id="footerMenu3">
+                            <li class="py-2 py-sm-0"><span
+                                    class="fa-solid fa-period fa-fw pe-3 invisible d-sm-none"></span><a
+                                    href="http://www.facebook.com/LibrariesACT" target="_blank">Facebook</a></li>
+                            <li class="py-2 py-sm-0"><span
+                                    class="fa-solid fa-period fa-fw pe-3 invisible d-sm-none"></span><a
+                                    href="https://www.library.act.gov.au/contact-us" target="_blank">Contact Us</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container-fluid pe-0" style="background-color: rgba(105, 35, 103, 1);">
+            <div class="container-fluid">
+                <h2 class="visually-hidden">Additional footer</h2>
+                <div class="row">
+                    <h3 style="text-align:center;"><span style="color:#ffffff;">We acknowledge the Ngunnawal people as
+                            traditional custodians of the ACT and recognise any other people or families with connection
+                            to the lands of the ACT and region.</span></h3>
+                    <h3 style="text-align:center;"><span style="color:#ffffff;">We acknowledge and respect their
+                            continuing culture and the contribution they make to the life of this city and this
+                            region.</span></h3>
+                    <p style="text-align:center;"><span style="color:#ffffff;"><img
+                                src="https://stspydusproduction.blob.core.windows.net/acttest-apls-pub/filemanager/root/697c4ece-2916-42a5-b3ac-743e1327f0d0.gif"
+                                alt="" style="" width="100%" /></span></p>
+                </div>
+            </div>
+        </div>
+        <div class="container-fluid copyright">
+            <div class="container-fluid">
+                <h2 class="visually-hidden">Copyright</h2>
+                <div class="row">
+                    <div class="col d-flex align-items-center justify-content-start"><span></span></div>
+                    <div class="col d-flex flex-column align-items-center justify-content-center"><img
+                            class="footer-logo" src="/docs/OPAC/images/spydus-logo.png" height="39"
+                            alt="Spydus Logo" /><span class="visually-hidden">&copy; 2024 Civica Pty Ltd. All rights
+                            reserved.</span></div>
+                    <div class="col d-flex align-items-center justify-content-end"><span></span></div>
+                </div>
+            </div>
+        </div>
+        <div class="container-fluid fixed-bottom d-md-none">
+            <div class="row d-flex justify-content-around pt-2 mb-menu">
+                <div class="col-auto mb-menu-home"><a href="/cgi-bin/spydus.exe/MSGTRN/OPAC/HOME"><span
+                            class="fa-solid fa-house fa-fw fa-2xl"></span></a></div>
+                <div class="col-auto mb-menu-join"><a href="/cgi-bin/spydus.exe/MSGTRN/OPAC/JOINSEL" title="Join"><span
+                            class="fa-solid fa-user-plus fa-fw fa-2xl"></span><span
+                            class="visually-hidden">Join</span></a></div>
+                <div class="col-auto mb-menu-login"><a
+                        href="/cgi-bin/spydus.exe/MSGTRN/OPAC/LOGINB?RDT=%2Fcgi-bin%2Fspydus.exe%2FPGM%2FOPAC%2FCCOPT%2FLB%2F1%3FISGLB%3D0"
+                        rel="nofollow" title="Log in"><span
+                            class="fa-solid fa-right-to-bracket fa-fw fa-2xl"></span><span class="visually-hidden">Log
+                            in</span></a></div>
+            </div>
+        </div>
+    </footer>
+    <div id="cursel-floating" class="d-none">
+        <div><a href="#" onclick="return clearSelections();" rel="nofollow" title="Clear current selections"><span
+                    class="fa-solid fa-check fa-lg fa-fw selicon"></span><span
+                    class="fa-solid fa-xmark fa-lg fa-fw selicon-hover"></span><span
+                    class="visually-hidden selicon-hover">Clear current selections</span>
+                <div class="badge rounded-pill" title="Count of selected items"><span class="selcount"></span><span
+                        class="visually-hidden"> items currently selected</span></div>
+            </a></div>
+    </div>
+    <div id="mylist-floating"><a href="/cgi-bin/spydus.exe/SVL/OPAC/ALLENQ?ISGLB=1&amp;NRECS=20" rel="nofollow"
+            title="View my active saved list"><span class="fa-solid fa-bookmark fa-fw"></span><span
+                class="visually-hidden">View my active saved list</span></a></div>
+    <div aria-live="polite" aria-atomic="true" class="d-flex justify-content-center align-items-center"
+        style="height: 0;">
+        <div id="redirectMsg" class="toast" role="alert" aria-live="polite" aria-atomic="true" data-bs-autohide="false"
+            style="position:fixed; top:2rem; display: none;">
+            <div class="toast-header"><strong class="me-auto">Redirect message</strong><button type="button"
+                    class="ms-2 mb-1 close" data-bs-dismiss="toast" aria-label="Close"><span
+                        aria-hidden="true">&times;</span></button></div>
+            <div class="toast-body">You will be redirected if there is no further actions on this page</div>
+        </div>
+    </div>
+    <ul class="autocompleter-choices" style="display: none;">
+        <li></li>
+    </ul>
+    <script src="/docs/OPAC/js/jquery-3.7.1.min.js"></script>
+    <script src="/docs/OPAC/bootstrap-5.3.3-dist/js/bootstrap.bundle.min.js"></script>
+    <script data-search-pseudo-elements="data-search-pseudo-elements" defer="defer"
+        src="https://cdn.spydus.com/fontawesome-pro-6.5.2-web/js/all.min.js?https://www.librarycatalogue.act.gov.au"
+        crossorigin="anonymous"></script>
+    <script src="/docs/OPAC/js/tabContainer.js"></script>
+    <script src="/docs/OPAC/js/jssocials.min.js"></script>
+    <script src="/docs/OPAC/js/spydus.js"></script>
+    <script src="/docs/OPAC/js/gq.js"></script>
+    <script src="/docs/OPAC/js/modal.js"></script>
+    <script src="/docs/OPAC/js/searchAutoComplete.js"></script>
+    <script src="/docs/OPAC/js/qrcode.min.js"></script>
+    <script src="/docs/OPAC/js/jsencrypt.min.js"></script>
+    <script src="/docs/OPAC/js/encrypt.js"></script>
+    <script src="/docs/OPAC/js/login.js"></script>
+    <script src="/docs/OPAC/js/imagesloaded.pkgd.min.js"></script>
+</body>
+
+</html>

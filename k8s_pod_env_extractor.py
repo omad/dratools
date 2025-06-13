@@ -4,6 +4,8 @@
 # dependencies = [
 #     "kubernetes",
 #     "pyyaml",
+#     "certifi",
+#     "urllib3<2.4", # Avoid EKS bug https://github.com/kubernetes-client/python/issues/2394
 # ]
 # ///
 import base64
@@ -15,78 +17,64 @@ from kubernetes import client, config
 from kubernetes.client.rest import ApiException
 
 
-def get_env_vars_from_pod_spec(pod_spec_yaml: str, namespace: str) -> list:
-    """Parse a Kubernetes Pod spec YAML, extracts environment variables for the
-    first container, and resolves secretKeyRef values using the Kubernetes API.
+from typing import List, Dict, Optional
+
+def get_env_vars_from_pod_obj(
+    pod_obj: client.V1Pod,
+    namespace: str,
+    v1_api: client.CoreV1Api # Pass the API client directly
+) -> list[dict[str, str | None]]:
+    """
+    Extracts environment variables for the first container from a Kubernetes V1Pod object,
+    and resolves secretKeyRef values using the Kubernetes API.
 
     Args:
-        pod_spec_yaml: A string containing the Kubernetes Pod spec YAML.
+        pod_obj: The Kubernetes V1Pod object.
         namespace: The Kubernetes namespace where the Pod (and secrets) exist.
+        v1_api: An initialized CoreV1Api client instance.
 
     Returns:
         A list of dictionaries, where each dictionary represents an environment
         variable with 'name' and 'value'. 'value' will be None if a secret
         cannot be resolved and is not optional.
     """
-    resolved_env_vars = []
+    resolved_env_vars: list[dict[str, str | None]] = []
 
     try:
-        # Load Kubernetes config (already done in main, but good for standalone)
-        # In this specific setup, the v1 API object is passed directly,
-        # so config loading is handled once at the start of the script.
-        # But this function could be called independently.
-        pass # config loading is handled by the caller
-
-        # Parse the Pod spec YAML
-        pod_spec = yaml.safe_load(pod_spec_yaml)
-
-        # Kubernetes API objects have 'kind' and 'apiVersion'. We are expecting a Pod.
-        if pod_spec.get('kind') != 'Pod':
-            print(f"Error: Provided YAML is not a Pod (kind: {pod_spec.get('kind')}).")
+        # Access attributes directly from the V1Pod object
+        if not pod_obj.spec:
+            print("Error: Pod object has no 'spec' defined.")
             return []
 
-        if not pod_spec or 'spec' not in pod_spec or 'containers' not in pod_spec['spec']:
-            print("Error: Invalid Pod spec: missing 'spec' or 'containers' section.")
+        if not pod_obj.spec.containers:
+            print("Error: Pod object has no containers defined in its spec.")
             return []
 
-        if not pod_spec['spec']['containers']:
-            print("Error: Pod spec has no containers defined.")
-            return []
+        # Get the first container object
+        first_container = pod_obj.spec.containers[0]
 
-        # Get the first container
-        first_container = pod_spec['spec']['containers'][0]
-
-        if 'env' not in first_container:
+        if not first_container.env: # The 'env' attribute might be None if no env vars are defined
             print("No environment variables found for the first container.")
             return []
 
-        # Initialize Kubernetes API client inside the function if not passed,
-        # but for this script, we'll reuse the one from main.
-        # Let's assume the API client is implicitly available or passed.
-        # For simplicity, we'll initialize it here if this function were truly standalone.
-        try:
-            config.load_kube_config()
-        except config.ConfigException:
-            config.load_incluster_config()
-        v1 = client.CoreV1Api()
-
-        # Process each environment variable
-        for env_var in first_container['env']:
-            env_name = env_var.get('name')
+        # Process each V1EnvVar object
+        for env_var in first_container.env:
+            env_name = env_var.name
             if not env_name:
                 print(f"Warning: Environment variable entry missing 'name'. Skipping: {env_var}")
                 continue
 
-            if 'value' in env_var:
-                resolved_env_vars.append({'name': env_name, 'value': env_var['value']})
-            elif 'valueFrom' in env_var:
-                value_from = env_var['valueFrom']
+            if env_var.value is not None: # Direct value is present
+                resolved_env_vars.append({'name': env_name, 'value': env_var.value})
+            elif env_var.value_from is not None: # Value is from a source (secretKeyRef, configMapKeyRef, etc.)
+                value_from = env_var.value_from
 
-                if 'secretKeyRef' in value_from:
-                    secret_ref = value_from['secretKeyRef']
-                    secret_name = secret_ref.get('name')
-                    secret_key = secret_ref.get('key')
-                    optional = secret_ref.get('optional', False)
+                if value_from.secret_key_ref:
+                    secret_ref = value_from.secret_key_ref
+                    secret_name = secret_ref.name
+                    secret_key = secret_ref.key
+                    # The 'optional' attribute can be None, so default to False
+                    optional = secret_ref.optional if secret_ref.optional is not None else False
 
                     if not secret_name or not secret_key:
                         print(f"Warning: Malformed secretKeyRef for env '{env_name}'. Missing 'name' or 'key'. Skipping.")
@@ -95,9 +83,8 @@ def get_env_vars_from_pod_spec(pod_spec_yaml: str, namespace: str) -> list:
                         continue
 
                     try:
-                        secret = v1.read_namespaced_secret(name=secret_name, namespace=namespace)
+                        secret = v1_api.read_namespaced_secret(name=secret_name, namespace=namespace)
                         if secret.data and secret_key in secret.data:
-                            # Secret values are base64 encoded
                             decoded_value = base64.b64decode(secret.data[secret_key]).decode('utf-8')
                             resolved_env_vars.append({'name': env_name, 'value': decoded_value})
                         else:
@@ -117,20 +104,19 @@ def get_env_vars_from_pod_spec(pod_spec_yaml: str, namespace: str) -> list:
                         else:
                             print(f"Error fetching secret '{secret_name}' for env '{env_name}': {e}")
                             if not optional:
-                                resolved_env_vars.append({'name': env_name, 'value': None}) # Or re-raise
+                                resolved_env_vars.append({'name': env_name, 'value': None})
                     except Exception as e:
                         print(f"An unexpected error occurred processing secret '{secret_name}' for env '{env_name}': {e}")
                         if not optional:
                             resolved_env_vars.append({'name': env_name, 'value': None})
 
-                # You can extend this to handle configMapKeyRef, fieldRef, resourceFieldRef if needed
-                elif 'configMapKeyRef' in value_from:
+                elif value_from.config_map_key_ref:
                     print(f"Warning: valueFrom.configMapKeyRef not implemented for env '{env_name}'. Value set to None.")
                     resolved_env_vars.append({'name': env_name, 'value': None})
-                elif 'fieldRef' in value_from:
+                elif value_from.field_ref:
                     print(f"Warning: valueFrom.fieldRef not implemented for env '{env_name}'. Value set to None.")
                     resolved_env_vars.append({'name': env_name, 'value': None})
-                elif 'resourceFieldRef' in value_from:
+                elif value_from.resource_field_ref:
                     print(f"Warning: valueFrom.resourceFieldRef not implemented for env '{env_name}'. Value set to None.")
                     resolved_env_vars.append({'name': env_name, 'value': None})
                 else:
@@ -140,14 +126,12 @@ def get_env_vars_from_pod_spec(pod_spec_yaml: str, namespace: str) -> list:
                 print(f"Warning: Malformed environment variable entry for env '{env_name}'. Neither 'value' nor 'valueFrom' found. Value set to None.")
                 resolved_env_vars.append({'name': env_name, 'value': None})
 
-    except yaml.YAMLError as e:
-        print(f"Error parsing YAML: {e}")
-        return []
     except Exception as e:
-        print(f"An unexpected error occurred: {e}")
+        print(f"An unexpected error occurred while processing Pod object: {e}")
         return []
 
     return resolved_env_vars
+
 
 def select_item_with_fzf(items: list, prompt: str = "") -> str | None:
     """Use fzf to allow the user to select an item from a list.
@@ -201,6 +185,7 @@ if __name__ == "__main__":
         # Tries ~/.kube/config first, then in-cluster config
         try:
             config.load_kube_config()
+            print("Loaded kubeconfig")
         except config.ConfigException:
             config.load_incluster_config()
         v1 = client.CoreV1Api()
@@ -226,18 +211,29 @@ if __name__ == "__main__":
 
         # Get the full Pod object and convert it to YAML
         pod_obj = v1.read_namespaced_pod(name=selected_pod, namespace=selected_namespace)
-        # The .to_dict() method converts the V1Pod object into a serializable dictionary
-        pod_spec_yaml_string = yaml.dump(pod_obj.to_dict())
 
-        print(f"\n--- Extracting environment variables for pod '{selected_pod}' in namespace '{selected_namespace}' ---")
-        resolved_envs = get_env_vars_from_pod_spec(pod_spec_yaml_string, selected_namespace)
+        # Pass the V1Pod object and the v1_api client directly
+        resolved_envs = get_env_vars_from_pod_obj(pod_obj, selected_namespace, v1)
+
+        if resolved_envs:
+            print("\nResolved Environment Variables:")
+            for env in resolved_envs:
+                # Be cautious about printing secret values to console in real-world scenarios.
+                print(f"  {env['name']}: {env['value']}")
+        else:
+            print("No environment variables could be resolved or an error occurred.")
+        # # The .to_dict() method converts the V1Pod object into a serializable dictionary
+        # pod_spec_yaml_string = yaml.dump(pod_obj.to_dict())
+
+        # print(f"\n--- Extracting environment variables for pod '{selected_pod}' in namespace '{selected_namespace}' ---")
+        # resolved_envs = get_env_vars_from_pod_spec(pod_spec_yaml_string, selected_namespace)
 
         if resolved_envs:
             print("\nResolved Environment Variables:")
             for env in resolved_envs:
                 # Be cautious about printing secret values to console in real-world scenarios.
                 # For this example, we show them.
-                print(f"  {env['name']}: {env['value']}")
+                print(f"  {env['name']}={env['value']}")
         else:
             print("No environment variables could be resolved or an error occurred.")
 

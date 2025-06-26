@@ -205,27 +205,27 @@ class AdvancedScraper:
     async def scrape_website(self, url):
         async with async_playwright() as p:
             # Configure browser
-            browser_options = {
-                "headless": not (self.debug_mode or self.step_mode),
-                "slow_mo": self.slow_mo,
-                "args": ["--disable-blink-features=AutomationControlled"]
-                if self.debug_mode
-                else [],
-            }
-            # context = p.chromium.launch_persistent_context(
-            #     user_data_dir="...",
-            #     channel="chrome",
-            #     headless=False,
-            #     no_viewport=True,
-            #     # do NOT add custom browser headers or user_agent
-            # )
-
+            # browser_options = {
+            #     "headless": not (self.debug_mode or self.step_mode),
+            #     "slow_mo": self.slow_mo,
+            #     "args": ["--disable-blink-features=AutomationControlled"]
+            #     if self.debug_mode
+            #     else [],
+            # }
             await self.log("Launching browser...")
-            browser = await p.chromium.launch(**browser_options)
-            context = await browser.new_context(
-                viewport={"width": 1280, "height": 720},
-                user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+            context = p.chromium.launch_persistent_context(
+                user_data_dir="...",
+                channel="chrome",
+                headless=False,
+                no_viewport=True,
+                # do NOT add custom browser headers or user_agent
             )
+
+            # browser = await p.chromium.launch(**browser_options)
+            # context = await browser.new_context(
+            #     viewport={"width": 1280, "height": 720},
+            #     user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+            # )
             page = await context.new_page()
 
             # Setup network logging

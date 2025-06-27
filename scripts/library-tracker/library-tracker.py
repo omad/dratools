@@ -7,6 +7,7 @@
 #     "pandas",
 #     "python-dotenv",
 #     "pycryptodome",
+#     "pdbpp",
 # ]
 # ///
 
@@ -132,6 +133,9 @@ class LibrariesACTTracker:
                 data=login_data,
                 allow_redirects=True
             )
+
+            # HANDLE META REFRESH REDIRECT HERE
+            # '<html><head><meta http-equiv="Refresh" content="0; url=https://www.librarycatalogue.act.gov.au/cgi-bin/spydus.exe/ENQ/OPAC/BRWENQ/150384532?QRY=%23150384532&QRYTEXT=My%20details&NRECS=999"></head></html>'
 
             if "Dashboard" in response.text or "My Account" in response.text or "Your details" in response.text:
                 print(f"Logged in successfully for {username}. Current URL: {response.url}")
@@ -292,7 +296,9 @@ class LibrariesACTTracker:
         with open(output_file, "w", encoding="utf-8") as f:
             f.write(html_content)
 
+
 def main():
+    breakpoint()
     tracker = LibrariesACTTracker()
     family_credentials = tracker.load_users()
     if not family_credentials:

@@ -136,6 +136,19 @@ class LibrariesACTTracker:
 
             # HANDLE META REFRESH REDIRECT HERE
             # '<html><head><meta http-equiv="Refresh" content="0; url=https://www.librarycatalogue.act.gov.au/cgi-bin/spydus.exe/ENQ/OPAC/BRWENQ/150384532?QRY=%23150384532&QRYTEXT=My%20details&NRECS=999"></head></html>'
+            soup = BeautifulSoup(response.text, 'html.parser')
+            meta_refresh = soup.find('meta', attrs={'http-equiv': 'Refresh'})
+            if meta_refresh:
+                refresh_content = meta_refresh.get('content')
+                if refresh_content:
+                    # e.g. "0; url=https://..."
+                    url_part = refresh_content.split('url=')[-1]
+                    if url_part:
+                        print(f"Following meta refresh redirect to {url_part}")
+                        response = self.session.get(url_part, allow_redirects=True)
+                    else:
+                        print("Meta refresh tag found, but no URL found.")
+                        return False
 
             if "Dashboard" in response.text or "My Account" in response.text or "Your details" in response.text:
                 print(f"Logged in successfully for {username}. Current URL: {response.url}")
@@ -201,8 +214,8 @@ class LibrariesACTTracker:
                     cols = row.find_all("td")
                     if len(cols) >= 4:
                         img_tag = cols[1].find("img")
-                        image_url = img_tag.get("longdesc") or img_tag.get("src") if img_tag else None
-                        title_element = cols[2].find("h2")
+                        image_url = img_tag.get("data-imgurls") or img_tag.get("longdesc") or img_tag.get("src") if img_tag else None
+                        title_element = cols[2].find("h3")
                         title = title_element.get_text(strip=True) if title_element else "Unknown Title"
                         metadata_div = title_element.find_next_sibling("div") if title_element else None
                         metadata = metadata_div.get_text(strip=True) if metadata_div else ""
@@ -213,6 +226,13 @@ class LibrariesACTTracker:
                             "due_date": due_date,
                             "image_url": image_url,
                         }
+                        # img_tag, image_url, title_element, title, metadata, due_date
+                        # (<img alt="Thumbnail for The 91-storey treehouse" class="imgsc img-fluid d-block mx-auto" data-imgurls="https://secure.syndetics.com/index.aspx?isbn=9781743549926/mc.gif&amp;client=librariesact&amp;upc=&amp;oclc=998840879**" src="/docs/OPAC/images/loading.png" title="The 91-storey treehouse"/>,
+                        # '/docs/OPAC/images/loading.png',
+                        # None,
+                        # 'Unknown Title',
+                        # '',
+                        # '02 Jul 2025')
                         loans.append(loan)
             else:
                 print("No loans table found on the loans page.")

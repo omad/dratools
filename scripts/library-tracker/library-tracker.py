@@ -3,7 +3,7 @@
 # requires-python = ">=3.13"
 # dependencies = [
 #     "beautifulsoup4",
-#     "requests",
+#     "httpx",
 #     "pandas",
 #     "python-dotenv",
 #     "pycryptodome",
@@ -17,7 +17,7 @@ from datetime import datetime
 from typing import Literal
 
 import pandas as pd
-import requests
+import httpx
 from bs4 import BeautifulSoup
 from dotenv import load_dotenv
 
@@ -51,7 +51,7 @@ class LibrariesACTTracker:
         load_dotenv()
         self.base_url = "https://www.librarycatalogue.act.gov.au"
         self.initial_page_url = f"{self.base_url}/cgi-bin/spydus.exe/MSGTRN/OPAC/HOME"
-        self.session = requests.Session()
+        self.client = httpx.Client()
 
     def load_family_credentials(self) -> list[dict]:
         """(Legacy) Load family member credentials from environment variables."""
@@ -94,7 +94,7 @@ class LibrariesACTTracker:
         """Log into Libraries ACT website using RSA encryption for the password."""
         try:
             print("Getting initial landing page...")
-            initial_page_response = self.session.get(self.initial_page_url)
+            initial_page_response = self.client.get(self.initial_page_url)
             login_page_soup = BeautifulSoup(initial_page_response.text, "html.parser")
             login_form = login_page_soup.find("form", id="frmLogin")
             if not login_form:
@@ -128,10 +128,10 @@ class LibrariesACTTracker:
             })
 
             print(f"Attempting to POST to {login_action_url}")
-            response = self.session.post(
+            response = self.client.post(
                 login_action_url,
                 data=login_data,
-                allow_redirects=True
+                follow_redirects=True
             )
 
             # HANDLE META REFRESH REDIRECT HERE
@@ -145,7 +145,7 @@ class LibrariesACTTracker:
                     url_part = refresh_content.split('url=')[-1]
                     if url_part:
                         print(f"Following meta refresh redirect to {url_part}")
-                        response = self.session.get(url_part, allow_redirects=True)
+                        response = self.client.get(url_part, follow_redirects=True)
                     else:
                         print("Meta refresh tag found, but no URL found.")
                         return False
@@ -167,7 +167,7 @@ class LibrariesACTTracker:
         """Extract active loans from the loans page."""
         try:
             print(f"Getting dashboard page: {dash_url}")
-            dashboard_response = self.session.get(dash_url)
+            dashboard_response = self.client.get(dash_url)
             dashboard_soup = BeautifulSoup(dashboard_response.text, "html.parser")
 
             print("Loaded dashboard.")
@@ -190,7 +190,7 @@ class LibrariesACTTracker:
 
             print(f"Found loans_link: {loans_link}")
 
-            loans_response = self.session.get(loans_link)
+            loans_response = self.client.get(loans_link)
             loans_soup = BeautifulSoup(loans_response.text, "html.parser")
             print("Loaded loans page.")
 
@@ -334,7 +334,7 @@ def main():
             loans = tracker.get_loans(dash_url)
             all_loans[member["name"]] = loans
             print(f"Found {len(loans)} loans for {member['name']}.")
-            tracker.session.cookies.clear()
+            tracker.client.cookies.clear()
         else:
             print(f"Failed to login for {member['name']}. Skipping loan retrieval.")
     if all_loans:

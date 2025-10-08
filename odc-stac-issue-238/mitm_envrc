@@ -1,0 +1,2 @@
+export CURL_CA_BUNDLE=~/.mitmproxy//mitmproxy-ca-cert.pem
+export AWS_CA_BUNDLE=~/.mitmproxy/mitmproxy-ca-cert.pem
